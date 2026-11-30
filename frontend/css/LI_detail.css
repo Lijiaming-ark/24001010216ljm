@@ -1,0 +1,546 @@
+/* 姓名：李佳明 | 学号：24001010216 | 时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash */
+
+/* ------------------------------ 面包屑 ------------------------------ */
+.LI_detail_error {
+  padding-top: 100px;
+}
+
+.LI_crumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 24px 0 8px;
+  font-size: 12.5px;
+  color: var(--LI_sub);
+}
+
+.LI_crumb a:hover {
+  color: var(--LI_text);
+  text-decoration: underline;
+}
+
+/* ------------------------------ 详情主体 ------------------------------ */
+.LI_detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 48px;
+  align-items: start;
+  padding: 16px 0 40px;
+}
+
+.LI_detail_gallery {
+  position: sticky;
+  top: calc(var(--LI_nav_h) + 20px);
+}
+
+.LI_detail_main {
+  background: var(--LI_bg_alt);
+  border-radius: 24px;
+  padding: 40px 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 420px;
+}
+
+.LI_detail_main img {
+  width: 100%;
+  max-height: 380px;
+  object-fit: contain;
+  transition: transform 0.5s ease;
+}
+
+.LI_detail_main:hover img {
+  transform: scale(1.04);
+}
+
+.LI_detail_thumbs {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.LI_detail_thumbs:empty {
+  display: none;
+}
+
+.LI_detail_thumb {
+  width: 64px;
+  height: 64px;
+  border-radius: 12px;
+  border: 1px solid var(--LI_border);
+  background: #fff;
+  padding: 6px;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+
+.LI_detail_thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.LI_detail_thumb.LI_is_active {
+  border-color: var(--LI_blue_btn);
+  box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.12);
+}
+
+/* 右侧信息 */
+.LI_detail_category {
+  font-size: 13px;
+  color: var(--LI_blue_btn);
+  letter-spacing: 0.04em;
+}
+
+.LI_detail_name {
+  font-size: clamp(28px, 3.4vw, 42px);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin-top: 6px;
+}
+
+.LI_detail_sub {
+  margin-top: 8px;
+  font-size: 16px;
+  color: var(--LI_sub);
+}
+
+.LI_detail_meta {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 14px;
+  font-size: 13px;
+  color: var(--LI_sub);
+}
+
+.LI_detail_tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.LI_detail_tags:empty {
+  display: none;
+}
+
+.LI_detail_price {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-top: 18px;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.LI_detail_price del {
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--LI_sub);
+}
+
+.LI_detail_stock {
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--LI_sub);
+}
+
+.LI_detail_buy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.LI_btn_ghost.LI_is_favorite {
+  background: rgba(0, 113, 227, 0.1);
+  border-color: var(--LI_blue_btn);
+}
+
+.LI_comment_like.LI_is_liked {
+  color: var(--LI_blue_btn);
+}
+
+.LI_qty {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--LI_border);
+  border-radius: 980px;
+  overflow: hidden;
+}
+
+.LI_qty_btn {
+  width: 38px;
+  height: 38px;
+  border: 0;
+  background: #fff;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  color: var(--LI_text);
+  transition: background 0.2s ease;
+}
+
+.LI_qty_btn:hover:not(:disabled) {
+  background: var(--LI_bg_alt);
+}
+
+.LI_qty_btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.LI_qty_value {
+  min-width: 40px;
+  text-align: center;
+  font-size: 15px;
+}
+
+.LI_detail_services {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--LI_border);
+  font-size: 12.5px;
+  color: var(--LI_sub);
+}
+
+.LI_detail_services li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ------------------------------ 选项卡 ------------------------------ */
+.LI_detail_tabs {
+  padding: 10px 0 20px;
+  border-top: 1px solid var(--LI_border);
+}
+
+.LI_tab_bar {
+  display: flex;
+  gap: 26px;
+  border-bottom: 1px solid var(--LI_border);
+  margin-top: 18px;
+}
+
+.LI_tab {
+  position: relative;
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+  font-size: 15px;
+  color: var(--LI_sub);
+  padding: 12px 2px;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.LI_tab:hover {
+  color: var(--LI_text);
+}
+
+.LI_tab.LI_is_active {
+  color: var(--LI_text);
+  font-weight: 600;
+}
+
+.LI_tab.LI_is_active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--LI_text);
+  border-radius: 2px;
+}
+
+.LI_tab_panel {
+  display: none;
+  padding: 26px 0 6px;
+  animation: LI_fade_in 0.3s ease both;
+}
+
+.LI_tab_panel.LI_is_active {
+  display: block;
+}
+
+.LI_detail_desc {
+  max-width: 820px;
+  font-size: 15.5px;
+  line-height: 1.9;
+  color: #333336;
+}
+
+.LI_spec_table {
+  width: 100%;
+  max-width: 820px;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.LI_spec_table th,
+.LI_spec_table td {
+  border-bottom: 1px solid var(--LI_border);
+  padding: 13px 6px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.LI_spec_table th {
+  width: 150px;
+  color: var(--LI_sub);
+  font-weight: 500;
+}
+
+/* ------------------------------ 评价 ------------------------------ */
+.LI_comment_form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 760px;
+  background: var(--LI_bg_alt);
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.LI_comment_form_head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.LI_comment_form_head h3 {
+  font-size: 16px;
+}
+
+.LI_comment_rating {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.LI_comment_rating .LI_select {
+  width: auto;
+  padding: 8px 10px;
+  border-radius: 10px;
+  font-size: 13px;
+}
+
+.LI_comment_form_foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.LI_comment_form_tip {
+  font-size: 12px;
+  color: var(--LI_sub);
+}
+
+.LI_comment_list {
+  margin-top: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  max-width: 820px;
+}
+
+.LI_comment {
+  display: flex;
+  gap: 14px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--LI_border);
+}
+
+.LI_comment_avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--LI_bg_alt);
+  flex: none;
+}
+
+.LI_comment_body {
+  flex: 1;
+  min-width: 0;
+}
+
+.LI_comment_head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  font-size: 12.5px;
+  color: var(--LI_sub);
+}
+
+.LI_comment_head strong {
+  color: var(--LI_text);
+  font-size: 13.5px;
+}
+
+.LI_comment_stars {
+  display: inline-flex;
+  gap: 2px;
+}
+
+.LI_comment_stars .LI_star {
+  width: 12px;
+  height: 12px;
+  color: #d2d2d7;
+}
+
+.LI_comment_stars .LI_star.LI_is_on {
+  color: #f5a623;
+}
+
+.LI_comment_content {
+  margin-top: 8px;
+  font-size: 14.5px;
+  line-height: 1.75;
+  color: #333336;
+}
+
+.LI_comment_like {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 10px;
+  border: 0;
+  background: transparent;
+  color: var(--LI_sub);
+  font-family: inherit;
+  font-size: 12.5px;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.LI_comment_like:hover {
+  color: var(--LI_blue_btn);
+}
+
+.LI_comment_like .LI_icon {
+  width: 14px;
+  height: 14px;
+}
+
+/* ------------------------------ 相关推荐 ------------------------------ */
+.LI_detail_related {
+  padding: 30px 0 20px;
+  border-top: 1px solid var(--LI_border);
+}
+
+/* ------------------------------ 订单弹窗 ------------------------------ */
+.LI_modal {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.LI_modal.LI_is_open {
+  display: flex;
+}
+
+.LI_modal_mask {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(4px);
+}
+
+.LI_modal_panel {
+  position: relative;
+  width: min(480px, 94vw);
+  max-height: 90vh;
+  overflow-y: auto;
+  background: #fff;
+  border-radius: 20px;
+  padding: 26px 26px 22px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.24);
+  animation: LI_rise 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.LI_modal_head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.LI_modal_head h2 {
+  font-size: 20px;
+}
+
+.LI_modal_close {
+  border: 0;
+  background: var(--LI_bg_alt);
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--LI_sub);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.LI_modal_close:hover {
+  background: #e8e8ed;
+  color: var(--LI_text);
+}
+
+.LI_order_product {
+  font-size: 13.5px;
+  color: var(--LI_sub);
+  background: var(--LI_bg_alt);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+
+.LI_order_total {
+  font-size: 15px;
+  text-align: right;
+}
+
+.LI_order_total span {
+  font-size: 22px;
+  font-weight: 700;
+  margin-left: 4px;
+}
+
+.LI_order_tip {
+  font-size: 12px;
+  color: var(--LI_sub);
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .LI_detail {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+
+  .LI_detail_gallery {
+    position: static;
+  }
+
+  .LI_detail_main {
+    min-height: 320px;
+  }
+}

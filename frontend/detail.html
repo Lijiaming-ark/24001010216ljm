@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<!-- 姓名：李佳明 | 学号：24001010216 | 时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="李佳明 | 24001010216" />
+  <meta name="description" content="Apple 官网模仿 —— 产品详情页，按 URL 参数 id 加载产品、规格与评价" />
+  <title>产品详情 · Apple 官网（模仿）· 李佳明 24001010216</title>
+  <link rel="stylesheet" href="css/LI_common.css" />
+  <link rel="stylesheet" href="css/LI_detail.css" />
+</head>
+<body>
+  <div id="LI_header"></div>
+
+  <main>
+    <div class="LI_container" id="LI_detail_wrap">
+      <nav class="LI_crumb" id="LI_crumb">
+        <a href="index.html">首页</a>
+        <span>/</span>
+        <a href="store.html">选购产品</a>
+        <span>/</span>
+        <span id="LI_crumb_name">产品详情</span>
+      </nav>
+
+      <section class="LI_detail">
+        <div class="LI_detail_gallery">
+          <div class="LI_detail_main">
+            <img id="LI_detail_image" src="images/LI_store.png" alt="产品图片" />
+          </div>
+          <div class="LI_detail_thumbs" id="LI_detail_thumbs"></div>
+        </div>
+
+        <div class="LI_detail_info">
+          <p class="LI_detail_category" id="LI_detail_category">加载中…</p>
+          <h1 class="LI_detail_name" id="LI_detail_name">正在加载产品…</h1>
+          <p class="LI_detail_sub" id="LI_detail_sub"></p>
+          <div class="LI_detail_meta" id="LI_detail_meta"></div>
+          <div class="LI_detail_tags" id="LI_detail_tags"></div>
+          <div class="LI_detail_price">
+            <span id="LI_detail_price">¥0</span>
+            <del id="LI_detail_old_price"></del>
+          </div>
+          <p class="LI_detail_stock" id="LI_detail_stock"></p>
+
+          <div class="LI_detail_buy">
+            <div class="LI_qty">
+              <button class="LI_qty_btn" type="button" id="LI_qty_minus" aria-label="减少数量">−</button>
+              <span class="LI_qty_value" id="LI_qty_value">1</span>
+              <button class="LI_qty_btn" type="button" id="LI_qty_plus" aria-label="增加数量">+</button>
+            </div>
+            <button class="LI_btn LI_btn_primary" type="button" id="LI_btn_buy">立即购买</button>
+            <button class="LI_btn LI_btn_ghost" type="button" id="LI_btn_fav">
+              <svg class="LI_icon"><use href="images/LI_icons.svg#LI_icon_heart"></use></svg>
+              <span id="LI_btn_fav_text">加入收藏</span>
+            </button>
+          </div>
+
+          <ul class="LI_detail_services">
+            <li><svg class="LI_icon"><use href="images/LI_icons.svg#LI_icon_box"></use></svg>顺丰包邮</li>
+            <li><svg class="LI_icon"><use href="images/LI_icons.svg#LI_icon_refresh"></use></svg>7 天无理由退货</li>
+            <li><svg class="LI_icon"><use href="images/LI_icons.svg#LI_icon_check"></use></svg>一年官方保修</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="LI_detail_tabs">
+        <div class="LI_tab_bar" role="tablist">
+          <button class="LI_tab LI_is_active" type="button" role="tab" data-tab="intro">产品介绍</button>
+          <button class="LI_tab" type="button" role="tab" data-tab="specs">技术规格</button>
+          <button class="LI_tab" type="button" role="tab" data-tab="comments">用户评价 <span id="LI_comment_count">0</span></button>
+        </div>
+
+        <div class="LI_tab_panel LI_is_active" id="LI_panel_intro">
+          <p class="LI_detail_desc" id="LI_detail_desc">正在加载产品介绍…</p>
+        </div>
+
+        <div class="LI_tab_panel" id="LI_panel_specs">
+          <table class="LI_spec_table" id="LI_spec_table">
+            <tbody></tbody>
+          </table>
+        </div>
+
+        <div class="LI_tab_panel" id="LI_panel_comments">
+          <form class="LI_comment_form" id="LI_comment_form">
+            <div class="LI_comment_form_head">
+              <h3>发表评价</h3>
+              <div class="LI_comment_rating">
+                <label class="LI_label" for="LI_comment_rating">评分</label>
+                <select class="LI_select" id="LI_comment_rating">
+                  <option value="5">5 分 · 非常满意</option>
+                  <option value="4">4 分 · 满意</option>
+                  <option value="3">3 分 · 一般</option>
+                  <option value="2">2 分 · 不满意</option>
+                  <option value="1">1 分 · 非常不满意</option>
+                </select>
+              </div>
+            </div>
+            <textarea class="LI_textarea" id="LI_comment_content" placeholder="分享你的使用感受（至少 5 个字）"></textarea>
+            <p class="LI_error_text" id="LI_comment_error"></p>
+            <div class="LI_comment_form_foot">
+              <span class="LI_comment_form_tip">登录后即可发表评价</span>
+              <button class="LI_btn LI_btn_primary LI_btn_small" type="submit">提交评价</button>
+            </div>
+          </form>
+
+          <div class="LI_comment_list" id="LI_comment_list">
+            <p class="LI_empty">正在加载评价…</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="LI_detail_related">
+        <div class="LI_section_head">
+          <div>
+            <h2 class="LI_section_title">你可能还喜欢</h2>
+            <p class="LI_section_desc">同类目下的其他产品</p>
+          </div>
+          <a class="LI_link" href="store.html">查看全部 <svg class="LI_icon"><use href="images/LI_icons.svg#LI_icon_chevron_right"></use></svg></a>
+        </div>
+        <div class="LI_product_grid" id="LI_related">
+          <p class="LI_empty">正在加载…</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="LI_footer"></div>
+
+  <div class="LI_modal" id="LI_order_modal" aria-hidden="true">
+    <div class="LI_modal_mask" data-close="1"></div>
+    <div class="LI_modal_panel" role="dialog" aria-modal="true" aria-labelledby="LI_order_title">
+      <div class="LI_modal_head">
+        <h2 id="LI_order_title">确认订单</h2>
+        <button class="LI_modal_close" type="button" id="LI_order_close" aria-label="关闭">
+          <svg class="LI_icon"><use href="images/LI_icons.svg#LI_icon_close"></use></svg>
+        </button>
+      </div>
+      <form class="LI_form" id="LI_order_form" novalidate>
+        <p class="LI_order_product" id="LI_order_product"></p>
+        <div class="LI_field">
+          <label class="LI_label" for="LI_order_receiver">收货人</label>
+          <input class="LI_input" id="LI_order_receiver" type="text" placeholder="请输入真实姓名" autocomplete="name" />
+          <p class="LI_error_text" id="LI_order_receiver_error"></p>
+        </div>
+        <div class="LI_field">
+          <label class="LI_label" for="LI_order_phone">手机号</label>
+          <input class="LI_input" id="LI_order_phone" type="tel" placeholder="11 位手机号" autocomplete="tel" />
+          <p class="LI_error_text" id="LI_order_phone_error"></p>
+        </div>
+        <div class="LI_field">
+          <label class="LI_label" for="LI_order_address">收货地址</label>
+          <textarea class="LI_textarea" id="LI_order_address" placeholder="省 / 市 / 区 / 详细地址"></textarea>
+          <p class="LI_error_text" id="LI_order_address_error"></p>
+        </div>
+        <div class="LI_order_total">合计：<span id="LI_order_total">¥0</span></div>
+        <button class="LI_btn LI_btn_primary" type="submit" id="LI_order_submit">提交订单</button>
+        <p class="LI_order_tip">提交成功后可在「我的账户 - 我的订单」中查看</p>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/LI_api.js"></script>
+  <script src="js/LI_common.js"></script>
+  <script src="js/LI_detail.js"></script>
+</body>
+</html>
