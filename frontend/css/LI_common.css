@@ -1,0 +1,709 @@
+/* 姓名：李佳明 | 学号：24001010216 | 时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash */
+
+:root {
+  --LI_blue: #0066cc;
+  --LI_blue_btn: #0071e3;
+  --LI_blue_hover: #0077ed;
+  --LI_text: #1d1d1f;
+  --LI_sub: #6e6e73;
+  --LI_bg: #ffffff;
+  --LI_bg_alt: #f5f5f7;
+  --LI_border: #d2d2d7;
+  --LI_dark: #000000;
+  --LI_nav_h: 48px;
+  --LI_radius: 18px;
+  --LI_shadow: 0 14px 40px rgba(0, 0, 0, 0.08);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--LI_bg);
+  color: var(--LI_text);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue",
+    "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  padding-top: var(--LI_nav_h);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+.LI_container {
+  width: min(1120px, 92vw);
+  margin: 0 auto;
+}
+
+.LI_icon {
+  width: 18px;
+  height: 18px;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+/* ------------------------------ 顶部导航 ------------------------------ */
+.LI_nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--LI_nav_h);
+  z-index: 100;
+  background: rgba(251, 251, 253, 0.82);
+  backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  transition: box-shadow 0.3s ease, background 0.3s ease;
+}
+
+.LI_nav.LI_nav_scrolled {
+  box-shadow: 0 1px 12px rgba(0, 0, 0, 0.08);
+  background: rgba(251, 251, 253, 0.94);
+}
+
+.LI_nav_inner {
+  width: min(1120px, 94vw);
+  height: 100%;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.LI_nav_brand {
+  display: inline-flex;
+  align-items: center;
+  color: var(--LI_text);
+}
+
+.LI_nav_brand .LI_icon {
+  width: 20px;
+  height: 20px;
+}
+
+.LI_nav_links {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  list-style: none;
+}
+
+.LI_nav_link {
+  font-size: 12.5px;
+  color: rgba(29, 29, 31, 0.86);
+  transition: color 0.2s ease;
+  white-space: nowrap;
+}
+
+.LI_nav_link:hover {
+  color: #000;
+}
+
+.LI_nav_link.LI_is_active {
+  color: var(--LI_blue);
+}
+
+.LI_nav_icons {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.LI_nav_icon_btn {
+  border: 0;
+  background: transparent;
+  color: rgba(29, 29, 31, 0.86);
+  cursor: pointer;
+  padding: 4px;
+  display: inline-flex;
+  border-radius: 6px;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.LI_nav_icon_btn:hover {
+  color: #000;
+  background: rgba(0, 0, 0, 0.05);
+}
+
+/* 搜索浮层 */
+.LI_search_overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(6px);
+  display: none;
+  padding-top: 80px;
+}
+
+.LI_search_overlay.LI_is_open {
+  display: block;
+  animation: LI_fade_in 0.24s ease both;
+}
+
+.LI_search_panel {
+  width: min(720px, 90vw);
+  margin: 0 auto;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.2);
+  padding: 22px 24px;
+}
+
+.LI_search_row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid var(--LI_border);
+  padding-bottom: 12px;
+}
+
+.LI_search_input {
+  flex: 1;
+  border: 0;
+  outline: none;
+  font-size: 20px;
+  font-family: inherit;
+  background: transparent;
+}
+
+.LI_search_hint {
+  font-size: 12px;
+  color: var(--LI_sub);
+  margin-top: 14px;
+}
+
+.LI_search_hot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.LI_search_hot a {
+  font-size: 12.5px;
+  color: var(--LI_blue);
+  background: var(--LI_bg_alt);
+  border-radius: 999px;
+  padding: 6px 12px;
+}
+
+/* ------------------------------ 通用文本与按钮 ------------------------------ */
+.LI_hero {
+  text-align: center;
+  padding: 56px 0 30px;
+}
+
+.LI_hero_title {
+  font-size: clamp(38px, 5.4vw, 64px);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.08;
+}
+
+.LI_hero_sub {
+  margin-top: 12px;
+  font-size: clamp(17px, 2vw, 23px);
+  color: var(--LI_text);
+}
+
+.LI_hero_note {
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--LI_sub);
+}
+
+.LI_links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 26px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+.LI_link {
+  color: var(--LI_blue);
+  font-size: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.LI_link:hover {
+  text-decoration: underline;
+}
+
+.LI_link .LI_icon {
+  width: 14px;
+  height: 14px;
+}
+
+.LI_btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 0;
+  border-radius: 980px;
+  font-family: inherit;
+  font-size: 15px;
+  padding: 11px 22px;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.LI_btn:active {
+  transform: scale(0.98);
+}
+
+.LI_btn_primary {
+  background: var(--LI_blue_btn);
+  color: #fff;
+}
+
+.LI_btn_primary:hover {
+  background: var(--LI_blue_hover);
+}
+
+.LI_btn_ghost {
+  background: transparent;
+  color: var(--LI_blue);
+  border: 1px solid var(--LI_blue);
+}
+
+.LI_btn_ghost:hover {
+  background: rgba(0, 113, 227, 0.06);
+}
+
+.LI_btn_gray {
+  background: var(--LI_bg_alt);
+  color: var(--LI_text);
+}
+
+.LI_btn_gray:hover {
+  background: #e8e8ed;
+}
+
+.LI_btn_small {
+  padding: 7px 14px;
+  font-size: 13px;
+}
+
+/* ------------------------------ 卡片与区块 ------------------------------ */
+.LI_section {
+  padding: 64px 0;
+}
+
+.LI_section_alt {
+  background: var(--LI_bg_alt);
+}
+
+.LI_section_head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 26px;
+}
+
+.LI_section_title {
+  font-size: clamp(24px, 3vw, 34px);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.LI_section_desc {
+  font-size: 13px;
+  color: var(--LI_sub);
+  margin-top: 6px;
+}
+
+.LI_tile_grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.LI_tile {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--LI_radius);
+  background: var(--LI_bg_alt);
+  padding: 34px 30px 30px;
+  text-align: center;
+  min-height: 420px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.LI_tile:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--LI_shadow);
+}
+
+.LI_tile_dark {
+  background: #000;
+  color: #f5f5f7;
+}
+
+.LI_tile_title {
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.LI_tile_sub {
+  font-size: 14px;
+  color: var(--LI_sub);
+  margin-top: 6px;
+}
+
+.LI_tile_dark .LI_tile_sub {
+  color: #a1a1a6;
+}
+
+.LI_tile_img {
+  margin-top: 20px;
+  width: 100%;
+  max-height: 260px;
+  object-fit: contain;
+}
+
+.LI_tile .LI_links {
+  margin-top: 16px;
+}
+
+/* 产品卡片 */
+.LI_product_grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 18px;
+}
+
+.LI_product_card {
+  background: #fff;
+  border-radius: var(--LI_radius);
+  padding: 22px 20px 20px;
+  text-align: center;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.LI_product_card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--LI_shadow);
+}
+
+.LI_product_card_img {
+  width: 100%;
+  height: 170px;
+  object-fit: contain;
+  transition: transform 0.45s ease;
+}
+
+.LI_product_card:hover .LI_product_card_img {
+  transform: scale(1.05);
+}
+
+.LI_product_name {
+  font-size: 17px;
+  font-weight: 600;
+  margin-top: 12px;
+}
+
+.LI_product_sub {
+  font-size: 12.5px;
+  color: var(--LI_sub);
+  margin-top: 4px;
+  min-height: 36px;
+}
+
+.LI_product_price {
+  margin-top: auto;
+  padding-top: 12px;
+  font-size: 14px;
+  color: var(--LI_text);
+}
+
+.LI_price_num {
+  font-weight: 600;
+}
+
+.LI_product_meta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--LI_sub);
+  margin-top: 8px;
+}
+
+.LI_star {
+  width: 12px;
+  height: 12px;
+  color: #f5a623;
+}
+
+/* 徽标 */
+.LI_badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(0, 113, 227, 0.1);
+  color: var(--LI_blue_btn);
+}
+
+.LI_badge_dark {
+  background: rgba(255, 255, 255, 0.14);
+  color: #f5f5f7;
+}
+
+/* ------------------------------ 表单 ------------------------------ */
+.LI_form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.LI_field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.LI_label {
+  font-size: 13px;
+  color: var(--LI_sub);
+}
+
+.LI_input,
+.LI_select,
+.LI_textarea {
+  width: 100%;
+  border: 1px solid var(--LI_border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 15px;
+  font-family: inherit;
+  color: var(--LI_text);
+  background: #fff;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.LI_input:focus,
+.LI_select:focus,
+.LI_textarea:focus {
+  border-color: var(--LI_blue_btn);
+  box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.14);
+}
+
+.LI_input.LI_is_error {
+  border-color: #e30000;
+}
+
+.LI_error_text {
+  font-size: 12px;
+  color: #e30000;
+  min-height: 16px;
+}
+
+.LI_textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+/* ------------------------------ 分页 ------------------------------ */
+.LI_pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 30px 0 8px;
+  flex-wrap: wrap;
+}
+
+.LI_page_btn {
+  min-width: 38px;
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid var(--LI_border);
+  background: #fff;
+  color: var(--LI_text);
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.LI_page_btn:hover:not(:disabled) {
+  border-color: var(--LI_blue_btn);
+  color: var(--LI_blue_btn);
+}
+
+.LI_page_btn.LI_is_current {
+  background: var(--LI_text);
+  border-color: var(--LI_text);
+  color: #fff;
+}
+
+.LI_page_btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ------------------------------ 空状态与提示 ------------------------------ */
+.LI_empty {
+  padding: 70px 0;
+  text-align: center;
+  color: var(--LI_sub);
+  font-size: 14px;
+}
+
+.LI_toast {
+  position: fixed;
+  left: 50%;
+  bottom: 40px;
+  transform: translate(-50%, 20px);
+  background: rgba(29, 29, 31, 0.95);
+  color: #fff;
+  padding: 12px 22px;
+  border-radius: 999px;
+  font-size: 14px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.28s ease, transform 0.28s ease;
+  z-index: 999;
+}
+
+.LI_toast.LI_is_show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* ------------------------------ 页脚 ------------------------------ */
+.LI_footer {
+  background: var(--LI_bg_alt);
+  color: var(--LI_sub);
+  font-size: 12px;
+  padding: 40px 0 30px;
+  margin-top: 40px;
+}
+
+.LI_footer_cols {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  padding-bottom: 26px;
+  border-bottom: 1px solid var(--LI_border);
+}
+
+.LI_footer_col h4 {
+  font-size: 12px;
+  color: var(--LI_text);
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+.LI_footer_col ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.LI_footer_col a:hover {
+  color: var(--LI_text);
+  text-decoration: underline;
+}
+
+.LI_footer_bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 18px;
+  line-height: 1.7;
+}
+
+/* ------------------------------ 动画 ------------------------------ */
+@keyframes LI_fade_in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes LI_rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.LI_reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.LI_reveal.LI_is_visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 900px) {
+  .LI_nav_links {
+    display: none;
+  }
+
+  .LI_tile_grid,
+  .LI_footer_cols {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 620px) {
+  .LI_tile_grid,
+  .LI_footer_cols {
+    grid-template-columns: 1fr;
+  }
+
+  .LI_tile {
+    min-height: 360px;
+  }
+}
