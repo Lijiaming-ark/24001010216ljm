@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<!-- 姓名：李佳明 | 学号：24001010216 | 时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="李佳明 | 24001010216" />
+  <meta name="description" content="Apple 官网模仿 —— 登录页，表单校验与本地保存账号" />
+  <title>登录 · Apple 官网（模仿）· 李佳明 24001010216</title>
+  <link rel="stylesheet" href="css/LI_common.css" />
+  <link rel="stylesheet" href="css/LI_auth.css" />
+</head>
+<body>
+  <div id="LI_header"></div>
+
+  <main class="LI_auth_page">
+    <div class="LI_auth_wrap">
+      <section class="LI_auth_promo">
+        <p class="LI_auth_promo_kicker">Apple Store</p>
+        <h1>欢迎回来</h1>
+        <p class="LI_auth_promo_desc">登录后可收藏心仪产品、发表使用评价，并随时查看订单进度。</p>
+        <img class="LI_auth_promo_img" src="images/LI_iphone_17_pro.png" alt="iPhone 17 Pro" />
+        <ul class="LI_auth_points">
+          <li><svg class="LI_icon"><use href="images/LI_icons.svg#LI_icon_heart"></use></svg>收藏喜欢的产品</li>
+          <li><svg class="LI_icon"><use href="images/LI_icons.svg#LI_icon_order"></use></svg>查看订单与收货信息</li>
+          <li><svg class="LI_icon"><use href="images/LI_icons.svg#LI_icon_comment"></use></svg>发表真实使用评价</li>
+        </ul>
+      </section>
+
+      <section class="LI_auth_card">
+        <h2 class="LI_auth_title">登录</h2>
+        <p class="LI_auth_tip">使用你的站点账号继续</p>
+
+        <form class="LI_form" id="LI_login_form" novalidate>
+          <div class="LI_field">
+            <label class="LI_label" for="LI_login_username">账号</label>
+            <input class="LI_input" id="LI_login_username" type="text" placeholder="请输入账号，至少 3 个字符" autocomplete="username" />
+            <p class="LI_error_text" id="LI_login_username_error"></p>
+          </div>
+          <div class="LI_field">
+            <label class="LI_label" for="LI_login_password">密码</label>
+            <input class="LI_input" id="LI_login_password" type="password" placeholder="请输入密码，至少 6 位" autocomplete="current-password" />
+            <p class="LI_error_text" id="LI_login_password_error"></p>
+          </div>
+          <label class="LI_checkbox">
+            <input type="checkbox" id="LI_login_remember" />
+            记住账号
+          </label>
+          <button class="LI_btn LI_btn_primary" type="submit" id="LI_login_submit">登录</button>
+        </form>
+
+        <p class="LI_auth_switch">还没有账号？<a href="register.html">立即注册</a></p>
+        <p class="LI_auth_demo">演示账号：ljm_chenxi / 123456（管理员 ljm_admin / admin123）</p>
+      </section>
+    </div>
+  </main>
+
+  <div id="LI_footer"></div>
+
+  <script src="js/LI_api.js"></script>
+  <script src="js/LI_common.js"></script>
+  <script src="js/LI_login.js"></script>
+</body>
+</html>

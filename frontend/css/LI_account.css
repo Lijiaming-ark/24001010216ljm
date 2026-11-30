@@ -1,0 +1,314 @@
+/* 姓名：李佳明 | 学号：24001010216 | 时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash */
+
+.LI_account_page {
+  padding: 36px 0 60px;
+  background: linear-gradient(180deg, #fbfbfd 0%, #ffffff 240px);
+}
+
+/* ------------------------------ 账户头部 ------------------------------ */
+.LI_account_head {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 24px 28px;
+  background: var(--LI_bg_alt);
+  border-radius: 20px;
+  animation: LI_rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.LI_account_avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #fff;
+  border: 1px solid var(--LI_border);
+}
+
+.LI_account_identity {
+  flex: 1;
+  min-width: 0;
+}
+
+.LI_account_nickname {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.LI_account_meta {
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--LI_sub);
+}
+
+.LI_account_role {
+  flex: none;
+}
+
+/* ------------------------------ 布局 ------------------------------ */
+.LI_account_layout {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 34px;
+  align-items: start;
+  margin-top: 26px;
+}
+
+.LI_account_side {
+  position: sticky;
+  top: calc(var(--LI_nav_h) + 20px);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.LI_account_nav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 11px 14px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--LI_text);
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.LI_account_nav:hover {
+  background: var(--LI_bg_alt);
+}
+
+.LI_account_nav.LI_is_active {
+  background: rgba(0, 113, 227, 0.1);
+  color: var(--LI_blue_btn);
+  font-weight: 600;
+}
+
+.LI_account_logout {
+  margin-top: 10px;
+  color: #b3261e;
+}
+
+.LI_account_logout:hover {
+  background: rgba(179, 38, 30, 0.08);
+}
+
+/* ------------------------------ 面板 ------------------------------ */
+.LI_account_panel {
+  display: none;
+}
+
+.LI_account_panel.LI_is_active {
+  display: block;
+  animation: LI_fade_in 0.3s ease both;
+}
+
+.LI_account_title {
+  font-size: clamp(22px, 2.4vw, 28px);
+  font-weight: 700;
+}
+
+.LI_account_desc {
+  margin: 6px 0 22px;
+  font-size: 13px;
+  color: var(--LI_sub);
+}
+
+.LI_account_form {
+  max-width: 520px;
+}
+
+.LI_account_save {
+  align-self: flex-start;
+}
+
+/* ------------------------------ 收藏卡片 ------------------------------ */
+.LI_fav_card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px 18px 18px;
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  border-radius: var(--LI_radius);
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.LI_fav_card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--LI_shadow);
+}
+
+.LI_fav_link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.LI_fav_img {
+  width: 100%;
+  height: 150px;
+  object-fit: contain;
+}
+
+.LI_fav_name {
+  margin-top: 10px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.LI_fav_price {
+  margin-top: 4px;
+  font-size: 13.5px;
+  color: var(--LI_text);
+}
+
+.LI_fav_remove {
+  margin-top: 12px;
+}
+
+/* ------------------------------ 订单卡片 ------------------------------ */
+.LI_order_list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.LI_order_card {
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 16px;
+  padding: 18px 20px;
+  transition: box-shadow 0.3s ease;
+}
+
+.LI_order_card:hover {
+  box-shadow: var(--LI_shadow);
+}
+
+.LI_order_card_head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  font-size: 12.5px;
+  color: var(--LI_sub);
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--LI_border);
+}
+
+.LI_order_no {
+  font-weight: 600;
+  color: var(--LI_text);
+  letter-spacing: 0.02em;
+}
+
+.LI_order_badge {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  background: var(--LI_bg_alt);
+  color: var(--LI_sub);
+}
+
+.LI_order_badge[data-status="待付款"] {
+  background: #fff4e5;
+  color: #b25000;
+}
+
+.LI_order_badge[data-status="已付款"] {
+  background: #e8f5e9;
+  color: #1b5e20;
+}
+
+.LI_order_badge[data-status="已发货"] {
+  background: #e7f0fd;
+  color: #0b57d0;
+}
+
+.LI_order_badge[data-status="已完成"] {
+  background: #f5f5f7;
+  color: #3a3a3c;
+}
+
+.LI_order_badge[data-status="已取消"] {
+  background: #fdecec;
+  color: #b3261e;
+}
+
+.LI_order_card_body {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-top: 14px;
+}
+
+.LI_order_img {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+  background: var(--LI_bg_alt);
+  border-radius: 12px;
+  padding: 8px;
+  flex: none;
+}
+
+.LI_order_info {
+  flex: 1;
+  min-width: 0;
+}
+
+.LI_order_product {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.LI_order_detail {
+  margin-top: 4px;
+  font-size: 12.5px;
+  color: var(--LI_sub);
+  line-height: 1.7;
+}
+
+.LI_order_amount {
+  flex: none;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+@media (max-width: 900px) {
+  .LI_account_layout {
+    grid-template-columns: 1fr;
+  }
+
+  .LI_account_side {
+    position: static;
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .LI_account_nav {
+    width: auto;
+  }
+
+  .LI_account_logout {
+    margin-top: 0;
+  }
+
+  .LI_order_card_body {
+    flex-wrap: wrap;
+  }
+
+  .LI_order_amount {
+    width: 100%;
+    text-align: right;
+  }
+}

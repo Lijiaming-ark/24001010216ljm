@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<!-- 姓名：李佳明 | 学号：24001010216 | 时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="李佳明 | 24001010216" />
+  <meta name="description" content="Apple 官网模仿 —— 我的账户：个人资料、我的收藏、我的订单" />
+  <title>我的账户 · Apple 官网（模仿）· 李佳明 24001010216</title>
+  <link rel="stylesheet" href="css/LI_common.css" />
+  <link rel="stylesheet" href="css/LI_account.css" />
+</head>
+<body>
+  <div id="LI_header"></div>
+
+  <main class="LI_account_page">
+    <div class="LI_container">
+      <section class="LI_account_head">
+        <img class="LI_account_avatar" id="LI_account_avatar" src="images/LI_avatar.png" alt="用户头像" />
+        <div class="LI_account_identity">
+          <h1 class="LI_account_nickname" id="LI_account_nickname">加载中…</h1>
+          <p class="LI_account_meta" id="LI_account_meta">正在读取账户信息</p>
+        </div>
+        <span class="LI_badge LI_account_role" id="LI_account_role">普通用户</span>
+      </section>
+
+      <div class="LI_account_layout">
+        <aside class="LI_account_side">
+          <button class="LI_account_nav LI_is_active" type="button" data-section="profile">
+            <svg class="LI_icon"><use href="images/LI_icons.svg#LI_icon_user"></use></svg>
+            个人资料
+          </button>
+          <button class="LI_account_nav" type="button" data-section="favorites">
+            <svg class="LI_icon"><use href="images/LI_icons.svg#LI_icon_heart"></use></svg>
+            我的收藏
+          </button>
+          <button class="LI_account_nav" type="button" data-section="orders">
+            <svg class="LI_icon"><use href="images/LI_icons.svg#LI_icon_order"></use></svg>
+            我的订单
+          </button>
+          <button class="LI_account_nav LI_account_logout" type="button" id="LI_account_logout">
+            <svg class="LI_icon"><use href="images/LI_icons.svg#LI_icon_logout"></use></svg>
+            退出登录
+          </button>
+        </aside>
+
+        <section class="LI_account_content">
+          <div class="LI_account_panel LI_is_active" id="LI_account_panel_profile">
+            <h2 class="LI_account_title">个人资料</h2>
+            <p class="LI_account_desc">修改昵称、手机号与邮箱，保存后立即生效</p>
+            <form class="LI_form LI_account_form" id="LI_profile_form" novalidate>
+              <div class="LI_field">
+                <label class="LI_label" for="LI_profile_username">账号（不可修改）</label>
+                <input class="LI_input" id="LI_profile_username" type="text" readonly />
+              </div>
+              <div class="LI_field">
+                <label class="LI_label" for="LI_profile_nickname">昵称</label>
+                <input class="LI_input" id="LI_profile_nickname" type="text" placeholder="至少 2 个字符" />
+                <p class="LI_error_text" id="LI_profile_nickname_error"></p>
+              </div>
+              <div class="LI_field">
+                <label class="LI_label" for="LI_profile_phone">手机号</label>
+                <input class="LI_input" id="LI_profile_phone" type="tel" placeholder="11 位手机号" />
+                <p class="LI_error_text" id="LI_profile_phone_error"></p>
+              </div>
+              <div class="LI_field">
+                <label class="LI_label" for="LI_profile_email">邮箱</label>
+                <input class="LI_input" id="LI_profile_email" type="email" placeholder="name@example.com" />
+                <p class="LI_error_text" id="LI_profile_email_error"></p>
+              </div>
+              <button class="LI_btn LI_btn_primary LI_account_save" type="submit" id="LI_profile_submit">保存修改</button>
+            </form>
+          </div>
+
+          <div class="LI_account_panel" id="LI_account_panel_favorites">
+            <h2 class="LI_account_title">我的收藏</h2>
+            <p class="LI_account_desc">收藏的产品会保存在数据库中，可随时取消</p>
+            <div class="LI_product_grid" id="LI_favorite_list">
+              <p class="LI_empty">正在加载收藏…</p>
+            </div>
+          </div>
+
+          <div class="LI_account_panel" id="LI_account_panel_orders">
+            <h2 class="LI_account_title">我的订单</h2>
+            <p class="LI_account_desc">下单后可在此查看订单状态与收货信息</p>
+            <div class="LI_order_list" id="LI_order_list">
+              <p class="LI_empty">正在加载订单…</p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <div id="LI_footer"></div>
+
+  <script src="js/LI_api.js"></script>
+  <script src="js/LI_common.js"></script>
+  <script src="js/LI_account.js"></script>
+</body>
+</html>

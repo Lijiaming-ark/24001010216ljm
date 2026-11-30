@@ -1,0 +1,154 @@
+/* 姓名：李佳明 | 学号：24001010216 | 时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash */
+
+/* ------------------------------ 登录 / 注册通用 ------------------------------ */
+.LI_auth_page {
+  padding: 48px 0 60px;
+  background: linear-gradient(180deg, #fbfbfd 0%, #f5f5f7 100%);
+}
+
+.LI_auth_wrap {
+  width: min(1040px, 92vw);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.08fr 1fr;
+  background: #fff;
+  border-radius: 26px;
+  overflow: hidden;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.08);
+  animation: LI_rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.LI_auth_promo {
+  display: flex;
+  flex-direction: column;
+  padding: 46px 40px 40px;
+  background: #000;
+  color: #f5f5f7;
+}
+
+.LI_auth_promo_kicker {
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #a1a1a6;
+}
+
+.LI_auth_promo h1 {
+  margin-top: 8px;
+  font-size: clamp(28px, 3vw, 38px);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.LI_auth_promo_desc {
+  margin-top: 12px;
+  font-size: 14px;
+  line-height: 1.8;
+  color: #a1a1a6;
+}
+
+.LI_auth_promo_img {
+  width: 100%;
+  max-height: 216px;
+  object-fit: contain;
+  margin: 26px 0 18px;
+}
+
+.LI_auth_points {
+  list-style: none;
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 13px;
+  color: #d2d2d7;
+}
+
+.LI_auth_points li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.LI_auth_points .LI_icon {
+  width: 15px;
+  height: 15px;
+  color: #f5f5f7;
+}
+
+.LI_auth_card {
+  display: flex;
+  flex-direction: column;
+  padding: 44px 40px 36px;
+}
+
+.LI_auth_title {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.LI_auth_tip {
+  margin: 6px 0 22px;
+  font-size: 13px;
+  color: var(--LI_sub);
+}
+
+.LI_auth_card .LI_btn_primary {
+  width: 100%;
+  padding: 13px 22px;
+  font-size: 16px;
+}
+
+.LI_auth_switch {
+  margin-top: 20px;
+  font-size: 13.5px;
+  color: var(--LI_sub);
+}
+
+.LI_auth_switch a {
+  color: var(--LI_blue_btn);
+}
+
+.LI_auth_switch a:hover {
+  text-decoration: underline;
+}
+
+.LI_auth_demo {
+  margin-top: 14px;
+  padding: 9px 12px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--LI_sub);
+  background: var(--LI_bg_alt);
+  border-radius: 10px;
+}
+
+.LI_checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--LI_sub);
+  cursor: pointer;
+}
+
+.LI_checkbox input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--LI_blue_btn);
+}
+
+@media (max-width: 900px) {
+  .LI_auth_wrap {
+    grid-template-columns: 1fr;
+  }
+
+  .LI_auth_promo {
+    display: none;
+  }
+
+  .LI_auth_card {
+    padding: 34px 26px 30px;
+  }
+}
