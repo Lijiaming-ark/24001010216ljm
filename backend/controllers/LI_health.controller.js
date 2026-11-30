@@ -7,7 +7,7 @@ const LI_getHealth = (req, res) => {
     code: 0,
     msg: '服务运行正常',
     data: {
-      project: '校园二手交易平台',
+      project: 'Apple 官网（模仿）',
       port: Number(process.env.PORT) || 216,
       time: new Date().toLocaleString('zh-CN', { hour12: false })
     }
