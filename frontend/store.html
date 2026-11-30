@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<!-- 姓名：李佳明 | 学号：24001010216 | 时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="李佳明 | 24001010216" />
+  <meta name="description" content="Apple 官网模仿 —— 产品列表页，支持分类、搜索、排序、筛选与分页" />
+  <title>选购产品 · Apple 官网（模仿）· 李佳明 24001010216</title>
+  <link rel="stylesheet" href="css/LI_common.css" />
+  <link rel="stylesheet" href="css/LI_store.css" />
+</head>
+<body>
+  <div id="LI_header"></div>
+
+  <main>
+    <section class="LI_store_head">
+      <div class="LI_container">
+        <p class="LI_store_kicker">Store</p>
+        <h1 class="LI_store_title">选购产品</h1>
+        <p class="LI_store_desc">全部商品由后端接口实时加载，支持分类、搜索、排序、价格筛选与分页</p>
+      </div>
+    </section>
+
+    <div class="LI_container LI_store_layout">
+      <aside class="LI_store_side">
+        <div class="LI_filter_block">
+          <h2 class="LI_filter_title">
+            <svg class="LI_icon"><use href="images/LI_icons.svg#LI_icon_filter"></use></svg>
+            产品分类
+          </h2>
+          <ul class="LI_filter_list" id="LI_filter_categories">
+            <li><button class="LI_filter_item LI_is_active" type="button" data-slug="">全部产品</button></li>
+          </ul>
+        </div>
+
+        <div class="LI_filter_block">
+          <h2 class="LI_filter_title">价格区间</h2>
+          <ul class="LI_filter_list" id="LI_filter_price">
+            <li><button class="LI_filter_item LI_is_active" type="button" data-min="" data-max="">全部价格</button></li>
+            <li><button class="LI_filter_item" type="button" data-min="" data-max="5000">5000 元以下</button></li>
+            <li><button class="LI_filter_item" type="button" data-min="5000" data-max="9000">5000 - 9000 元</button></li>
+            <li><button class="LI_filter_item" type="button" data-min="9000" data-max="">9000 元以上</button></li>
+          </ul>
+        </div>
+
+        <button class="LI_btn LI_btn_gray LI_btn_small LI_store_reset" type="button" id="LI_filter_reset">重置筛选</button>
+      </aside>
+
+      <section class="LI_store_main">
+        <div class="LI_store_toolbar">
+          <form class="LI_store_search" id="LI_search_form">
+            <svg class="LI_icon LI_store_search_icon"><use href="images/LI_icons.svg#LI_icon_search"></use></svg>
+            <input class="LI_input" id="LI_store_keyword" type="search" placeholder="搜索产品名称、副标题或标签" autocomplete="off" />
+            <button class="LI_btn LI_btn_primary LI_btn_small" type="submit">搜索</button>
+          </form>
+          <div class="LI_store_tools">
+            <span class="LI_store_count" id="LI_store_count">共 0 件商品</span>
+            <label class="LI_store_sort">
+              排序
+              <select class="LI_select" id="LI_store_sort">
+                <option value="newest">最新上架</option>
+                <option value="sales">销量优先</option>
+                <option value="price_asc">价格从低到高</option>
+                <option value="price_desc">价格从高到低</option>
+                <option value="rating">评分优先</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div class="LI_search_history" id="LI_search_history" hidden>
+          <span class="LI_search_history_label">搜索历史</span>
+          <div class="LI_search_history_list" id="LI_search_history_list"></div>
+          <button class="LI_search_history_clear" type="button" id="LI_search_history_clear">清空</button>
+        </div>
+
+        <div class="LI_product_grid" id="LI_product_grid">
+          <p class="LI_empty">正在加载商品…</p>
+        </div>
+
+        <div class="LI_pagination" id="LI_pagination"></div>
+      </section>
+    </div>
+  </main>
+
+  <div id="LI_footer"></div>
+
+  <script src="js/LI_api.js"></script>
+  <script src="js/LI_common.js"></script>
+  <script src="js/LI_store.js"></script>
+</body>
+</html>

@@ -1,0 +1,246 @@
+/* 姓名：李佳明 | 学号：24001010216 | 时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash */
+
+/* ------------------------------ 列表页头部 ------------------------------ */
+.LI_store_head {
+  background: var(--LI_bg_alt);
+  padding: 46px 0 40px;
+}
+
+.LI_store_kicker {
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--LI_sub);
+}
+
+.LI_store_title {
+  font-size: clamp(30px, 3.6vw, 44px);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin-top: 8px;
+}
+
+.LI_store_desc {
+  margin-top: 10px;
+  font-size: 14px;
+  color: var(--LI_sub);
+}
+
+/* ------------------------------ 布局 ------------------------------ */
+.LI_store_layout {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 36px;
+  align-items: start;
+  padding: 36px 0 24px;
+}
+
+.LI_store_side {
+  position: sticky;
+  top: calc(var(--LI_nav_h) + 20px);
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+/* ------------------------------ 侧边筛选 ------------------------------ */
+.LI_filter_title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--LI_sub);
+  letter-spacing: 0.04em;
+  margin-bottom: 10px;
+}
+
+.LI_filter_list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.LI_filter_item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border: 0;
+  background: transparent;
+  padding: 9px 12px;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--LI_text);
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.LI_filter_item:hover {
+  background: var(--LI_bg_alt);
+}
+
+.LI_filter_item.LI_is_active {
+  background: rgba(0, 113, 227, 0.1);
+  color: var(--LI_blue_btn);
+  font-weight: 600;
+}
+
+.LI_filter_count {
+  font-size: 12px;
+  color: var(--LI_sub);
+}
+
+.LI_filter_item.LI_is_active .LI_filter_count {
+  color: var(--LI_blue_btn);
+}
+
+.LI_store_reset {
+  align-self: flex-start;
+}
+
+/* ------------------------------ 工具栏 ------------------------------ */
+.LI_store_toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.LI_store_search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 280px;
+  max-width: 480px;
+}
+
+.LI_store_search_icon {
+  position: absolute;
+  left: 14px;
+  color: var(--LI_sub);
+  pointer-events: none;
+}
+
+.LI_store_search .LI_input {
+  padding-left: 40px;
+  border-radius: 980px;
+}
+
+.LI_store_search .LI_btn {
+  flex: none;
+}
+
+.LI_store_tools {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.LI_store_count {
+  font-size: 13px;
+  color: var(--LI_sub);
+}
+
+.LI_store_sort {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--LI_sub);
+}
+
+.LI_store_sort .LI_select {
+  width: auto;
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-size: 13px;
+}
+
+/* ------------------------------ 搜索历史 ------------------------------ */
+.LI_search_history {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px;
+  margin-bottom: 18px;
+  background: var(--LI_bg_alt);
+  border-radius: 12px;
+}
+
+.LI_search_history[hidden] {
+  display: none;
+}
+
+.LI_search_history_label {
+  font-size: 12px;
+  color: var(--LI_sub);
+}
+
+.LI_search_history_list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  flex: 1;
+}
+
+.LI_search_chip {
+  border: 0;
+  background: #fff;
+  color: var(--LI_text);
+  font-family: inherit;
+  font-size: 12.5px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.LI_search_chip:hover {
+  background: rgba(0, 113, 227, 0.1);
+  color: var(--LI_blue_btn);
+}
+
+.LI_search_history_clear {
+  border: 0;
+  background: transparent;
+  color: var(--LI_sub);
+  font-family: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.LI_search_history_clear:hover {
+  color: var(--LI_text);
+  text-decoration: underline;
+}
+
+/* ------------------------------ 商品卡片动画 ------------------------------ */
+.LI_store_item {
+  animation: LI_rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.LI_store_empty_action {
+  display: flex;
+  justify-content: center;
+  margin-top: 16px;
+}
+
+@media (max-width: 900px) {
+  .LI_store_layout {
+    grid-template-columns: 1fr;
+  }
+
+  .LI_store_side {
+    position: static;
+  }
+}

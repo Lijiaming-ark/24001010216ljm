@@ -295,3 +295,36 @@
 | `/api/admin/comments/:id` | DELETE | 路径 `id` | 删除评论 |
 
 - 修改时间：2026-11-30 15:05:00
+
+## 2026-11-30 15:20:00 产品列表接口增强
+
+### 产品列表新增价格区间筛选
+
+- 接口路径：`/api/products`
+- HTTP 方法：`GET`
+- 请求参数（在原参数基础上新增）：
+
+  | 参数 | 类型 | 必填 | 说明 |
+  | --- | --- | --- | --- |
+  | minPrice | Number | 否 | 价格下限（含），如 `5000` |
+  | maxPrice | Number | 否 | 价格上限（含），如 `9000` |
+
+  示例：`GET /api/products?categorySlug=iphone&minPrice=5000&maxPrice=9000&sort=price_asc&page=1&pageSize=8`
+- 响应示例（结构不变，list 只包含价格区间内的商品）：
+
+  ```json
+  {
+    "code": 0,
+    "msg": "操作成功",
+    "data": {
+      "list": [
+        { "id": 1, "name": "iPhone 17 Pro", "price": "8999.00", "category_name": "iPhone", "rating": "4.9", "sales": 3680 }
+      ],
+      "total": 1,
+      "page": 1,
+      "pageSize": 8,
+      "totalPages": 1
+    }
+  }
+  ```
+- 修改时间：2026-11-30 15:20:00

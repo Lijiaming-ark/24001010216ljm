@@ -19,7 +19,7 @@ const LI_SORTS = {
 async function LI_listProducts(options) {
   const {
     categoryId, categorySlug, keyword, sort, offset, pageSize,
-    onlyOnSale = true, status
+    minPrice, maxPrice, onlyOnSale = true, status
   } = options;
 
   const LI_where = [];
@@ -42,6 +42,14 @@ async function LI_listProducts(options) {
     LI_where.push('(p.name LIKE ? OR p.subtitle LIKE ? OR p.tags LIKE ?)');
     const LI_like = `%${keyword}%`;
     LI_params.push(LI_like, LI_like, LI_like);
+  }
+  if (minPrice !== null && minPrice !== undefined && minPrice !== '') {
+    LI_where.push('p.price >= ?');
+    LI_params.push(Number(minPrice));
+  }
+  if (maxPrice !== null && maxPrice !== undefined && maxPrice !== '') {
+    LI_where.push('p.price <= ?');
+    LI_params.push(Number(maxPrice));
   }
 
   const LI_whereSql = LI_where.length ? `WHERE ${LI_where.join(' AND ')}` : '';

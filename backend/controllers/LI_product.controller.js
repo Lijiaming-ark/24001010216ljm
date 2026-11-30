@@ -10,12 +10,14 @@ const { LI_ok, LI_fail, LI_pager, LI_pageResult } = require('../utils/LI_respons
 // 产品列表（支持分类、搜索、排序、分页）
 const LI_listProducts = async (req, res) => {
   const { LI_page, LI_pageSize, LI_offset } = LI_pager(req.query);
-  const { categoryId, categorySlug, keyword, sort } = req.query;
+  const { categoryId, categorySlug, keyword, sort, minPrice, maxPrice } = req.query;
   const LI_result = await LI_productModel.LI_listProducts({
     categoryId: categoryId ? Number(categoryId) : null,
     categorySlug: categorySlug || '',
     keyword: String(keyword || '').trim(),
     sort: sort || 'newest',
+    minPrice: minPrice === undefined ? '' : minPrice,
+    maxPrice: maxPrice === undefined ? '' : maxPrice,
     offset: LI_offset,
     pageSize: LI_pageSize,
     onlyOnSale: true
