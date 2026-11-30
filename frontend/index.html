@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<!-- 姓名：李佳明 | 学号：24001010216 | 时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="李佳明 | 24001010216" />
+  <meta name="description" content="校园二手交易平台 —— 李佳明 24001010216" />
+  <title>校园二手交易平台 · 李佳明 24001010216</title>
+  <link rel="stylesheet" href="css/LI_index.css" />
+</head>
+<body>
+  <canvas id="LI_canvas_bg"></canvas>
+  <div class="LI_aurora LI_aurora_left"></div>
+  <div class="LI_aurora LI_aurora_right"></div>
+
+  <main class="LI_main">
+    <header class="LI_hero">
+      <span class="LI_badge"><i class="LI_badge_dot"></i>项目类别 · 自选</span>
+      <h1 class="LI_title">校园二手交易平台</h1>
+      <p class="LI_slogan">让闲置好物在校园里继续流转</p>
+      <div class="LI_owner">
+        <div class="LI_owner_item">
+          <span class="LI_owner_label">姓名</span>
+          <span class="LI_owner_value">李佳明</span>
+        </div>
+        <span class="LI_owner_split"></span>
+        <div class="LI_owner_item">
+          <span class="LI_owner_label">学号</span>
+          <span class="LI_owner_value">24001010216</span>
+        </div>
+      </div>
+      <div class="LI_status">
+        <span class="LI_status_dot" id="LI_server_dot"></span>
+        <span id="LI_server_text">正在检测后端服务…</span>
+      </div>
+    </header>
+
+    <section class="LI_nav_section" aria-labelledby="LI_nav_title">
+      <div class="LI_nav_head">
+        <h2 class="LI_nav_title" id="LI_nav_title">页面导航</h2>
+        <span class="LI_nav_count" id="LI_nav_count">已完成 1 个页面</span>
+      </div>
+
+      <nav class="LI_nav_grid">
+        <a class="LI_nav_card LI_nav_card_active" href="index.html">
+          <span class="LI_nav_icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 10.5 12 3l9 7.5" />
+              <path d="M5.5 9.5V20h13V9.5" />
+              <path d="M9.5 20v-5.5h5V20" />
+            </svg>
+          </span>
+          <span class="LI_nav_name">首页</span>
+          <span class="LI_nav_desc">项目概览与全部页面入口</span>
+          <span class="LI_nav_tag LI_nav_tag_done">已完成</span>
+        </a>
+
+        <div class="LI_nav_card LI_nav_card_disabled">
+          <span class="LI_nav_icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3.5" y="4" width="7" height="7" rx="1.5" />
+              <rect x="13.5" y="4" width="7" height="7" rx="1.5" />
+              <rect x="3.5" y="13" width="7" height="7" rx="1.5" />
+              <rect x="13.5" y="13" width="7" height="7" rx="1.5" />
+            </svg>
+          </span>
+          <span class="LI_nav_name">商品广场</span>
+          <span class="LI_nav_desc">浏览校园内全部在售闲置</span>
+          <span class="LI_nav_tag">开发中</span>
+        </div>
+
+        <div class="LI_nav_card LI_nav_card_disabled">
+          <span class="LI_nav_icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 5v14M5 12h14" />
+              <circle cx="12" cy="12" r="8.5" />
+            </svg>
+          </span>
+          <span class="LI_nav_name">发布闲置</span>
+          <span class="LI_nav_desc">上架闲置物品并填写信息</span>
+          <span class="LI_nav_tag">开发中</span>
+        </div>
+
+        <div class="LI_nav_card LI_nav_card_disabled">
+          <span class="LI_nav_icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="8" r="3.6" />
+              <path d="M4.5 20c.8-3.6 3.9-5.6 7.5-5.6s6.7 2 7.5 5.6" />
+            </svg>
+          </span>
+          <span class="LI_nav_name">个人中心</span>
+          <span class="LI_nav_desc">我的发布、我的收藏与订单</span>
+          <span class="LI_nav_tag">开发中</span>
+        </div>
+
+        <div class="LI_nav_card LI_nav_card_disabled">
+          <span class="LI_nav_icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 12.5c0 4-3.6 7-8 7-1.2 0-2.3-.2-3.3-.6L4 20l1.2-3.6A6.7 6.7 0 0 1 4 12.5c0-4 3.6-7 8-7s8 3 8 7Z" />
+            </svg>
+          </span>
+          <span class="LI_nav_name">消息中心</span>
+          <span class="LI_nav_desc">买卖双方的站内沟通记录</span>
+          <span class="LI_nav_tag">开发中</span>
+        </div>
+      </nav>
+    </section>
+
+    <footer class="LI_footer">
+      <span>Node.js + Express + MySQL</span>
+      <i class="LI_footer_dot"></i>
+      <span>服务端口 216</span>
+      <i class="LI_footer_dot"></i>
+      <span>李佳明 · 24001010216</span>
+    </footer>
+  </main>
+
+  <script src="js/LI_index.js"></script>
+</body>
+</html>
