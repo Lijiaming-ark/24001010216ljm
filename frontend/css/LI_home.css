@@ -309,3 +309,93 @@
     flex: 0 0 100%;
   }
 }
+
+/* -------------------- Apple 标准首页：全幅 Hero + 促销磁贴 -------------------- */
+.LI_home_hero_media {
+  max-width: 100%;
+  padding: 0;
+  margin: 20px 0 0;
+}
+
+.LI_home_hero_media img {
+  border-radius: 0;
+  display: block;
+}
+
+.LI_promos {
+  padding: 12px;
+}
+
+.LI_promo_grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  max-width: 1480px;
+  margin: 0 auto;
+}
+
+.LI_promo_grid .LI_tile {
+  min-height: 580px;
+  border-radius: 0;
+  padding: 46px 34px 0;
+  justify-content: flex-start;
+  text-align: center;
+}
+
+.LI_promo_grid .LI_tile:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+.LI_promo_grid .LI_tile_title {
+  font-size: 42px;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+
+.LI_promo_grid .LI_tile_sub {
+  font-size: 19px;
+  margin-top: 10px;
+  max-width: 520px;
+}
+
+.LI_promo_grid .LI_tile_img {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  margin: 0;
+  width: auto;
+  max-width: 92%;
+  max-height: 62%;
+  object-fit: contain;
+}
+
+.LI_promo_grid .LI_tile .LI_links {
+  margin-top: 14px;
+}
+
+@media (max-width: 900px) {
+  .LI_promo_grid {
+    grid-template-columns: 1fr;
+  }
+
+  .LI_promo_grid .LI_tile {
+    min-height: 500px;
+  }
+}
+
+@media (max-width: 620px) {
+  .LI_promo_grid .LI_tile {
+    min-height: 440px;
+    padding-top: 34px;
+  }
+
+  .LI_promo_grid .LI_tile_title {
+    font-size: 32px;
+  }
+
+  .LI_promo_grid .LI_tile_sub {
+    font-size: 16px;
+  }
+}

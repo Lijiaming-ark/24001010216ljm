@@ -106,6 +106,7 @@
   }
 
   function LI_loadFeatured() {
+    if (!document.getElementById('LI_featured_track')) return;
     window.LI_API.get('/products/featured')
       .then(function (list) {
         if (!list || !list.length) {
@@ -121,6 +122,7 @@
   }
 
   function LI_loadNews() {
+    if (!document.getElementById('LI_home_news')) return;
     window.LI_API.get('/news?page=1&pageSize=3')
       .then(function (data) {
         var LI_box = document.getElementById('LI_home_news');
