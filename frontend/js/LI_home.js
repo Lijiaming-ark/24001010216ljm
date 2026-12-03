@@ -17,7 +17,12 @@
     { name: '技术支持', href: 'support.html', desc: '服务' },
     { name: '零售店', href: 'stores.html', desc: '门店' },
     { name: '以旧换新', href: 'trade-in.html', desc: '服务工具' },
-    { name: '后台管理', href: 'admin/login.html', desc: '独立计算' }
+    { name: '后台登录', href: 'admin/login.html', desc: '独立计算 · 需管理员' },
+    { name: '后台仪表盘', href: 'admin/index.html', desc: '管理后台' },
+    { name: '商品管理', href: 'admin/products.html', desc: '管理后台' },
+    { name: '订单管理', href: 'admin/orders.html', desc: '管理后台' },
+    { name: '用户管理', href: 'admin/users.html', desc: '管理后台' },
+    { name: '评论管理', href: 'admin/comments.html', desc: '管理后台' }
   ];
 
   function LI_renderSitemap() {

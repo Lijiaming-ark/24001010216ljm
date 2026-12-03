@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<!-- 姓名：李佳明 | 学号：24001010216 | 时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="李佳明 | 24001010216" />
+  <title>仪表盘 · Apple 管理后台 · 李佳明 24001010216</title>
+  <link rel="stylesheet" href="css/LI_admin.css" />
+</head>
+<body>
+  <div id="LI_admin_root">
+    <div class="LI_admin_stats" id="LI_admin_stats"></div>
+    <div class="LI_admin_chart_grid">
+      <div class="LI_admin_panel">
+        <div class="LI_admin_panel_head"><h2>分类销量</h2><span style="font-size:12px;color:#86868b;">按销售额</span></div>
+        <div class="LI_admin_canvas_wrap"><canvas id="LI_chart_bar"></canvas></div>
+      </div>
+      <div class="LI_admin_panel">
+        <div class="LI_admin_panel_head"><h2>近 30 天订单趋势</h2></div>
+        <div class="LI_admin_canvas_wrap"><canvas id="LI_chart_line"></canvas></div>
+      </div>
+    </div>
+    <div class="LI_admin_panel">
+      <div class="LI_admin_panel_head"><h2>最近订单</h2><a class="LI_admin_btn_link" href="orders.html">查看全部 →</a></div>
+      <div class="LI_admin_table_wrap">
+        <table class="LI_admin_table">
+          <thead><tr><th>订单号</th><th>用户</th><th>产品</th><th>金额</th><th>状态</th><th>时间</th></tr></thead>
+          <tbody id="LI_recent_orders"><tr><td colspan="6" class="LI_admin_empty">加载中…</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/LI_api.js"></script>
+  <script src="js/LI_admin.js"></script>
+  <script src="js/LI_admin_index.js"></script>
+</body>
+</html>

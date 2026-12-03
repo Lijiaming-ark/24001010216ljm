@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<!-- 姓名：李佳明 | 学号：24001010216 | 时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="李佳明 | 24001010216" />
+  <title>后台登录 · Apple 官网（模仿）· 李佳明 24001010216</title>
+  <link rel="stylesheet" href="css/LI_admin.css" />
+</head>
+<body>
+  <div class="LI_admin_login_page">
+    <div class="LI_admin_login_card">
+      <h1>管理后台</h1>
+      <p class="LI_admin_login_sub">Apple 官网模仿站 · 管理员登录</p>
+      <form id="LI_admin_login_form" novalidate>
+        <div class="LI_admin_form_row">
+          <label for="LI_admin_username">管理员账号</label>
+          <input type="text" id="LI_admin_username" placeholder="请输入账号" autocomplete="username" />
+          <div class="LI_admin_error" id="LI_admin_username_error"></div>
+        </div>
+        <div class="LI_admin_form_row">
+          <label for="LI_admin_password">密码</label>
+          <input type="password" id="LI_admin_password" placeholder="请输入密码" autocomplete="current-password" />
+          <div class="LI_admin_error" id="LI_admin_password_error"></div>
+        </div>
+        <button type="submit" class="LI_admin_btn LI_admin_btn_primary" id="LI_admin_login_btn" style="width:100%;padding:11px;font-size:15px;margin-top:6px;">登录</button>
+      </form>
+      <div class="LI_admin_login_demo">演示账号：ljm_admin / admin123<br />仅管理员可登录后台，普通用户将被拒绝</div>
+      <a class="LI_admin_login_back" href="../index.html">← 返回前台首页</a>
+    </div>
+  </div>
+
+  <script src="../js/LI_api.js"></script>
+  <script src="js/LI_admin.js"></script>
+  <script>
+  // 登录页脚本：已登录则跳仪表盘，未登录则停留
+  (function () {
+    var LI_u = window.LI_ADMIN.getUser();
+    if (window.LI_API.getToken() && LI_u && LI_u.role === 'admin') {
+      window.location.replace('index.html');
+      return;
+    }
+    document.getElementById('LI_admin_login_form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var username = document.getElementById('LI_admin_username').value.trim();
+      var password = document.getElementById('LI_admin_password').value;
+      var ok = true;
+      if (username.length < 3) { document.getElementById('LI_admin_username_error').textContent = '账号至少 3 个字符'; ok = false; }
+      else document.getElementById('LI_admin_username_error').textContent = '';
+      if (password.length < 6) { document.getElementById('LI_admin_password_error').textContent = '密码至少 6 位'; ok = false; }
+      else document.getElementById('LI_admin_password_error').textContent = '';
+      if (!ok) return;
+      var btn = document.getElementById('LI_admin_login_btn');
+      btn.disabled = true; btn.textContent = '登录中…';
+      window.LI_API.post('/admin/login', { username: username, password: password })
+        .then(function (data) {
+          window.LI_API.setAuth(data.token, data.user);
+          window.LI_ADMIN.toast('登录成功，欢迎 ' + (data.user.nickname || data.user.username));
+          setTimeout(function () { window.location.href = 'index.html'; }, 500);
+        }, function (err) {
+          document.getElementById('LI_admin_password_error').textContent = err.message;
+          window.LI_ADMIN.toast(err.message);
+        }).then(function () { btn.disabled = false; btn.textContent = '登录'; });
+    });
+  })();
+  </script>
+</body>
+</html>

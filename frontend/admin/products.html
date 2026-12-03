@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<!-- 姓名：李佳明 | 学号：24001010216 | 时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="李佳明 | 24001010216" />
+  <title>商品管理 · Apple 管理后台 · 李佳明 24001010216</title>
+  <link rel="stylesheet" href="css/LI_admin.css" />
+</head>
+<body>
+  <div id="LI_admin_root">
+    <div class="LI_admin_toolbar">
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+        <div class="LI_admin_search">
+          <svg class="LI_icon"><use href="../images/LI_icons.svg#LI_icon_search"></use></svg>
+          <input type="text" id="LI_prod_search" placeholder="搜索商品名称 / 副标题" />
+        </div>
+        <select class="LI_admin_status_select" id="LI_prod_cat_filter"><option value="">全部分类</option></select>
+        <select class="LI_admin_status_select" id="LI_prod_status_filter">
+          <option value="">全部状态</option>
+          <option value="1">上架</option>
+          <option value="0">下架</option>
+        </select>
+      </div>
+      <button class="LI_admin_btn LI_admin_btn_primary" id="LI_prod_add" type="button">+ 新增商品</button>
+    </div>
+
+    <div class="LI_admin_panel">
+      <div class="LI_admin_table_wrap">
+        <table class="LI_admin_table">
+          <thead>
+            <tr>
+              <th>图片</th>
+              <th>商品</th>
+              <th>分类</th>
+              <th>价格</th>
+              <th>库存</th>
+              <th>销量</th>
+              <th>状态</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody id="LI_prod_tbody">
+            <tr><td colspan="8" class="LI_admin_empty">加载中…</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="LI_admin_pager" id="LI_prod_pager"></div>
+    </div>
+  </div>
+
+  <script src="../js/LI_api.js"></script>
+  <script src="js/LI_admin.js"></script>
+  <script src="js/LI_admin_products.js"></script>
+</body>
+</html>

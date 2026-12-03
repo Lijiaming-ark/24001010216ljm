@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<!-- 姓名：李佳明 | 学号：24001010216 | 时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="李佳明 | 24001010216" />
+  <title>评论管理 · Apple 管理后台 · 李佳明 24001010216</title>
+  <link rel="stylesheet" href="css/LI_admin.css" />
+</head>
+<body>
+  <div id="LI_admin_root">
+    <div class="LI_admin_toolbar">
+      <div class="LI_admin_search">
+        <svg class="LI_icon"><use href="../images/LI_icons.svg#LI_icon_search"></use></svg>
+        <input type="text" id="LI_cmt_search" placeholder="搜索评论内容 / 用户 / 产品" />
+      </div>
+    </div>
+
+    <div class="LI_admin_panel">
+      <div class="LI_admin_table_wrap">
+        <table class="LI_admin_table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>评论内容</th>
+              <th>用户</th>
+              <th>产品</th>
+              <th>评分</th>
+              <th>点赞</th>
+              <th>时间</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody id="LI_cmt_tbody">
+            <tr><td colspan="8" class="LI_admin_empty">加载中…</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="LI_admin_pager" id="LI_cmt_pager"></div>
+    </div>
+  </div>
+
+  <script src="../js/LI_api.js"></script>
+  <script src="js/LI_admin.js"></script>
+  <script src="js/LI_admin_comments.js"></script>
+</body>
+</html>

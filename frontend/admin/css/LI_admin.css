@@ -1,0 +1,521 @@
+/* 姓名：李佳明 | 学号：24001010216 | 时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash */
+/* 后台管理通用样式 */
+
+:root {
+  --LI_admin_side_w: 220px;
+  --LI_admin_bg: #f5f5f7;
+  --LI_admin_side: #1d1d1f;
+  --LI_admin_side_hover: #2c2c2e;
+  --LI_admin_active: #0071e3;
+}
+
+* { box-sizing: border-box; }
+
+body.LI_admin_body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: var(--LI_admin_bg);
+  color: #1d1d1f;
+  font-size: 14px;
+}
+
+a { color: inherit; text-decoration: none; }
+
+/* ------------------------------ 布局 ------------------------------ */
+.LI_admin_layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.LI_admin_side {
+  width: var(--LI_admin_side_w);
+  background: var(--LI_admin_side);
+  color: #f5f5f7;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  z-index: 50;
+}
+
+.LI_admin_logo {
+  padding: 20px 22px;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.LI_admin_logo span { color: #a1a1a6; font-size: 11px; display: block; font-weight: 400; margin-top: 2px; }
+
+.LI_admin_nav {
+  flex: 1;
+  padding: 10px 0;
+  overflow-y: auto;
+}
+
+.LI_admin_nav a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 22px;
+  font-size: 13.5px;
+  color: #d2d2d7;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.LI_admin_nav a:hover { background: var(--LI_admin_side_hover); color: #fff; }
+
+.LI_admin_nav a.LI_is_active {
+  background: var(--LI_admin_active);
+  color: #fff;
+}
+
+.LI_admin_nav .LI_icon { width: 16px; height: 16px; }
+
+.LI_admin_side_foot {
+  padding: 14px 22px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 11.5px;
+  color: #86868b;
+}
+
+.LI_admin_main {
+  margin-left: var(--LI_admin_side_w);
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.LI_admin_topbar {
+  height: 56px;
+  background: #fff;
+  border-bottom: 1px solid #e5e5ea;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 28px;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+
+.LI_admin_topbar h1 {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.LI_admin_topbar_right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 13px;
+}
+
+.LI_admin_topbar_right img {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.LI_admin_topbar_right button {
+  border: 0;
+  background: transparent;
+  color: #86868b;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 12.5px;
+}
+
+.LI_admin_topbar_right button:hover { color: #1d1d1f; }
+
+.LI_admin_content {
+  padding: 24px 28px 40px;
+  flex: 1;
+}
+
+/* ------------------------------ 统计卡片 ------------------------------ */
+.LI_admin_stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.LI_admin_stat_card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  animation: LI_rise 0.5s ease both;
+}
+
+.LI_admin_stat_label {
+  font-size: 12.5px;
+  color: #86868b;
+}
+
+.LI_admin_stat_value {
+  font-size: 28px;
+  font-weight: 700;
+  margin-top: 6px;
+  letter-spacing: -0.01em;
+}
+
+.LI_admin_stat_hint {
+  font-size: 11.5px;
+  color: #86868b;
+  margin-top: 4px;
+}
+
+/* ------------------------------ 卡片 / 面板 ------------------------------ */
+.LI_admin_panel {
+  background: #fff;
+  border-radius: 14px;
+  padding: 22px;
+  margin-bottom: 20px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.LI_admin_panel_head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.LI_admin_panel_head h2 {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.LI_admin_chart_grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 20px;
+}
+
+.LI_admin_canvas_wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.LI_admin_canvas_wrap canvas {
+  width: 100%;
+  height: 280px;
+  display: block;
+}
+
+/* ------------------------------ 工具栏 ------------------------------ */
+.LI_admin_toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.LI_admin_search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.LI_admin_search input {
+  width: 260px;
+  padding: 8px 12px 8px 34px;
+  border: 1px solid #d2d2d7;
+  border-radius: 980px;
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.LI_admin_search input:focus { border-color: var(--LI_admin_active); }
+
+.LI_admin_search .LI_icon {
+  position: absolute;
+  left: 12px;
+  width: 15px;
+  height: 15px;
+  color: #86868b;
+  pointer-events: none;
+}
+
+.LI_admin_btn {
+  border: 0;
+  padding: 8px 16px;
+  border-radius: 980px;
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition: opacity 0.2s ease, background 0.2s ease;
+}
+
+.LI_admin_btn_primary { background: var(--LI_admin_active); color: #fff; }
+.LI_admin_btn_primary:hover { opacity: 0.88; }
+.LI_admin_btn_danger { background: #fff; color: #b3261e; border: 1px solid #ffd0d0; }
+.LI_admin_btn_danger:hover { background: #fff0f0; }
+.LI_admin_btn_ghost { background: #f5f5f7; color: #1d1d1f; }
+.LI_admin_btn_ghost:hover { background: #e8e8ed; }
+.LI_admin_btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.LI_admin_btn_link {
+  border: 0;
+  background: transparent;
+  color: var(--LI_admin_active);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 12.5px;
+  padding: 2px 6px;
+}
+.LI_admin_btn_link:hover { text-decoration: underline; }
+.LI_admin_btn_link.LI_is_danger { color: #b3261e; }
+
+/* ------------------------------ 表格 ------------------------------ */
+.LI_admin_table_wrap { overflow-x: auto; }
+
+.LI_admin_table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.LI_admin_table th,
+.LI_admin_table td {
+  text-align: left;
+  padding: 12px 14px;
+  border-bottom: 1px solid #f0f0f2;
+  vertical-align: middle;
+}
+
+.LI_admin_table th {
+  background: #fafafa;
+  font-weight: 600;
+  color: #6e6e73;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.LI_admin_table tbody tr { transition: background 0.15s ease; }
+.LI_admin_table tbody tr:hover { background: #fafafa; }
+
+.LI_admin_table img {
+  width: 42px;
+  height: 42px;
+  object-fit: cover;
+  border-radius: 8px;
+  background: #f5f5f7;
+}
+
+.LI_admin_badge {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 11.5px;
+}
+
+.LI_admin_badge_green { background: #e8f5e9; color: #1b5e20; }
+.LI_admin_badge_orange { background: #fff4e5; color: #b25000; }
+.LI_admin_badge_blue { background: #e7f0fd; color: #0b57d0; }
+.LI_admin_badge_gray { background: #f5f5f7; color: #6e6e73; }
+.LI_admin_badge_red { background: #fdecec; color: #b3261e; }
+
+.LI_admin_status_select {
+  padding: 4px 8px;
+  border: 1px solid #d2d2d7;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+/* ------------------------------ 分页 ------------------------------ */
+.LI_admin_pager {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 18px;
+}
+
+.LI_admin_pager button {
+  min-width: 34px;
+  height: 34px;
+  padding: 0 10px;
+  border: 1px solid #d2d2d7;
+  background: #fff;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 12.5px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.LI_admin_pager button:hover:not(:disabled) { border-color: var(--LI_admin_active); color: var(--LI_admin_active); }
+.LI_admin_pager button.LI_is_current { background: var(--LI_admin_active); color: #fff; border-color: var(--LI_admin_active); }
+.LI_admin_pager button:disabled { opacity: 0.4; cursor: not-allowed; }
+.LI_admin_pager span { color: #86868b; font-size: 12px; }
+
+/* ------------------------------ 模态框 ------------------------------ */
+.LI_admin_modal_mask {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+  padding: 20px;
+}
+
+.LI_admin_modal_mask.LI_is_open { display: flex; }
+
+.LI_admin_modal {
+  background: #fff;
+  border-radius: 16px;
+  width: min(560px, 94vw);
+  max-height: 88vh;
+  overflow-y: auto;
+  padding: 26px;
+  animation: LI_rise 0.3s ease both;
+}
+
+.LI_admin_modal h3 {
+  font-size: 18px;
+  margin-bottom: 18px;
+}
+
+.LI_admin_form_row {
+  margin-bottom: 14px;
+}
+
+.LI_admin_form_row label {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 600;
+  margin-bottom: 5px;
+  color: #1d1d1f;
+}
+
+.LI_admin_form_row input,
+.LI_admin_form_row select,
+.LI_admin_form_row textarea {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid #d2d2d7;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.LI_admin_form_row input:focus,
+.LI_admin_form_row select:focus,
+.LI_admin_form_row textarea:focus { border-color: var(--LI_admin_active); }
+
+.LI_admin_form_row textarea { min-height: 70px; resize: vertical; }
+
+.LI_admin_form_row .LI_admin_error {
+  color: #b3261e;
+  font-size: 11.5px;
+  margin-top: 4px;
+}
+
+.LI_admin_form_grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.LI_admin_modal_foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.LI_admin_confirm_body { text-align: center; padding: 10px 0; }
+.LI_admin_confirm_body p { font-size: 14.5px; color: #1d1d1f; line-height: 1.7; }
+
+/* ------------------------------ 登录页 ------------------------------ */
+.LI_admin_login_page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #1d1d1f 0%, #2c2c2e 100%);
+  padding: 20px;
+}
+
+.LI_admin_login_card {
+  width: min(400px, 100%);
+  background: #fff;
+  border-radius: 20px;
+  padding: 36px 32px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4);
+  animation: LI_rise 0.5s ease both;
+}
+
+.LI_admin_login_card h1 {
+  font-size: 24px;
+  text-align: center;
+}
+
+.LI_admin_login_card .LI_admin_login_sub {
+  text-align: center;
+  color: #86868b;
+  font-size: 12.5px;
+  margin: 6px 0 22px;
+}
+
+.LI_admin_login_demo {
+  margin-top: 14px;
+  padding: 9px 12px;
+  background: #f5f5f7;
+  border-radius: 10px;
+  font-size: 11.5px;
+  color: #86868b;
+  line-height: 1.6;
+}
+
+.LI_admin_login_back {
+  display: block;
+  text-align: center;
+  margin-top: 14px;
+  font-size: 12.5px;
+  color: #86868b;
+}
+.LI_admin_login_back:hover { color: #1d1d1f; }
+
+/* ------------------------------ 空状态 ------------------------------ */
+.LI_admin_empty {
+  text-align: center;
+  padding: 40px 0;
+  color: #86868b;
+  font-size: 13.5px;
+}
+
+@keyframes LI_rise {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 900px) {
+  .LI_admin_side { position: static; width: 100%; flex-direction: row; overflow-x: auto; }
+  .LI_admin_logo { display: none; }
+  .LI_admin_nav { display: flex; padding: 0; }
+  .LI_admin_nav a { white-space: nowrap; }
+  .LI_admin_side_foot { display: none; }
+  .LI_admin_layout { flex-direction: column; }
+  .LI_admin_main { margin-left: 0; }
+  .LI_admin_chart_grid { grid-template-columns: 1fr; }
+}
