@@ -14,7 +14,8 @@ const LI_pool = mysql.createPool({
   database: process.env.DB_NAME,
   waitForConnections: true,
   connectionLimit: 10,
-  charset: 'utf8mb4'
+  charset: 'utf8mb4',
+  allowPublicKeyRetrieval: true
 });
 
 module.exports = LI_pool.promise();

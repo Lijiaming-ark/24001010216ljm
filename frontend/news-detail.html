@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<!-- 姓名：李佳明 | 学号：24001010216 | 时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="李佳明 | 24001010216" />
+  <meta name="description" content="Apple 官网模仿 —— 新闻详情页，按 URL 参数 id 加载正文" />
+  <title>新闻详情 · Apple 官网（模仿）· 李佳明 24001010216</title>
+  <link rel="stylesheet" href="css/LI_common.css" />
+  <link rel="stylesheet" href="css/LI_news.css" />
+</head>
+<body>
+  <div id="LI_header"></div>
+
+  <main>
+    <div class="LI_container">
+      <nav class="LI_article_crumb">
+        <a href="index.html">首页</a>
+        <span>/</span>
+        <a href="news.html">新闻室</a>
+        <span>/</span>
+        <span id="LI_article_crumb_title">新闻详情</span>
+      </nav>
+
+      <article class="LI_article" id="LI_article">
+        <p class="LI_article_tag" id="LI_article_tag">Newsroom</p>
+        <h1 class="LI_article_title" id="LI_article_title">正在加载新闻…</h1>
+        <div class="LI_article_meta" id="LI_article_meta"></div>
+        <img class="LI_article_cover" id="LI_article_cover" src="images/LI_store.png" alt="新闻封面" />
+        <div class="LI_article_content" id="LI_article_content"></div>
+        <div class="LI_article_back">
+          <a class="LI_link" href="news.html">
+            <svg class="LI_icon"><use href="images/LI_icons.svg#LI_icon_chevron_left"></use></svg>
+            返回新闻室
+          </a>
+        </div>
+
+        <section class="LI_article_related">
+          <h2>更多新闻</h2>
+          <div class="LI_article_related_list" id="LI_article_related">
+            <p class="LI_empty">正在加载…</p>
+          </div>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <div id="LI_footer"></div>
+
+  <script src="js/LI_api.js"></script>
+  <script src="js/LI_common.js"></script>
+  <script src="js/LI_news_detail.js"></script>
+</body>
+</html>

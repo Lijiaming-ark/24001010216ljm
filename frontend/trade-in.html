@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<!-- 姓名：李佳明 | 学号：24001010216 | 时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="李佳明 | 24001010216" />
+  <meta name="description" content="Apple 官网模仿 —— 以旧换新在线估价工具，含表单校验与本地估价历史" />
+  <title>以旧换新 · Apple 官网（模仿）· 李佳明 24001010216</title>
+  <link rel="stylesheet" href="css/LI_common.css" />
+  <link rel="stylesheet" href="css/LI_news.css" />
+  <link rel="stylesheet" href="css/LI_page.css" />
+</head>
+<body>
+  <div id="LI_header"></div>
+
+  <main>
+    <section class="LI_page_head">
+      <div class="LI_container">
+        <p class="LI_page_kicker">Apple Trade In</p>
+        <h1 class="LI_page_title">以旧换新</h1>
+        <p class="LI_page_desc">用你的旧设备抵扣新机费用，估价透明、回收环保</p>
+      </div>
+    </section>
+
+    <div class="LI_tradein_wrap">
+      <div class="LI_tradein_steps" id="LI_tradein_steps">
+        <div class="LI_tradein_step" data-step="1">
+          <div class="LI_tradein_step_circle">1</div>
+          <span>选择设备</span>
+        </div>
+        <div class="LI_tradein_step" data-step="2">
+          <div class="LI_tradein_step_circle">2</div>
+          <span>描述状况</span>
+        </div>
+        <div class="LI_tradein_step" data-step="3">
+          <div class="LI_tradein_step_circle">3</div>
+          <span>获取估价</span>
+        </div>
+      </div>
+
+      <div class="LI_tradein_card">
+        <form id="LI_tradein_form" novalidate>
+          <div class="LI_tradein_field">
+            <label for="LI_tradein_type">设备类型</label>
+            <select class="LI_select" id="LI_tradein_type">
+              <option value="">请选择设备类型</option>
+              <option value="iphone">iPhone</option>
+              <option value="ipad">iPad</option>
+              <option value="mac">Mac</option>
+              <option value="watch">Apple Watch</option>
+              <option value="airpods">AirPods</option>
+            </select>
+          </div>
+
+          <div class="LI_tradein_field">
+            <label for="LI_tradein_model">具体型号</label>
+            <select class="LI_select" id="LI_tradein_model" disabled>
+              <option value="">请先选择设备类型</option>
+            </select>
+          </div>
+
+          <div class="LI_tradein_field">
+            <label>设备成色</label>
+            <div class="LI_tradein_options" id="LI_tradein_condition">
+              <button class="LI_tradein_option" type="button" data-value="1">全新未拆</button>
+              <button class="LI_tradein_option" type="button" data-value="0.85">成色良好</button>
+              <button class="LI_tradein_option" type="button" data-value="0.65">有使用痕迹</button>
+              <button class="LI_tradein_option" type="button" data-value="0.4">明显磨损</button>
+            </div>
+          </div>
+
+          <div class="LI_tradein_field">
+            <label>原装配件齐全</label>
+            <div class="LI_tradein_options" id="LI_tradein_accessory">
+              <button class="LI_tradein_option LI_is_active" type="button" data-value="1.05">齐全</button>
+              <button class="LI_tradein_option" type="button" data-value="1">缺失</button>
+            </div>
+          </div>
+
+          <div class="LI_tradein_field">
+            <label>屏幕状况</label>
+            <div class="LI_tradein_options" id="LI_tradein_screen">
+              <button class="LI_tradein_option LI_is_active" type="button" data-value="1">完好无划痕</button>
+              <button class="LI_tradein_option" type="button" data-value="0.8">有划痕或碎裂</button>
+            </div>
+          </div>
+
+          <p class="LI_error_text" id="LI_tradein_error"></p>
+          <button class="LI_btn LI_btn_primary" type="submit" id="LI_tradein_submit" style="width:100%;padding:13px;font-size:16px;">立即估价</button>
+        </form>
+
+        <div class="LI_tradein_result" id="LI_tradein_result" hidden>
+          <p class="LI_tradein_result_title">预计抵扣金额</p>
+          <p class="LI_tradein_result_price" id="LI_tradein_price">¥0</p>
+          <p class="LI_tradein_result_note">最终金额以门店实际检测为准，估价有效期 30 天</p>
+        </div>
+      </div>
+
+      <div class="LI_tradein_history">
+        <h2>最近估价</h2>
+        <div class="LI_tradein_history_list" id="LI_tradein_history_list"></div>
+      </div>
+    </div>
+  </main>
+
+  <div id="LI_footer"></div>
+
+  <script src="js/LI_api.js"></script>
+  <script src="js/LI_common.js"></script>
+  <script src="js/LI_tradein.js"></script>
+</body>
+</html>

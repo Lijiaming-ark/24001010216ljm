@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<!-- 姓名：李佳明 | 学号：24001010216 | 时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="李佳明 | 24001010216" />
+  <meta name="description" content="Apple 官网模仿 —— 技术支持页，含常见问题手风琴与搜索过滤" />
+  <title>技术支持 · Apple 官网（模仿）· 李佳明 24001010216</title>
+  <link rel="stylesheet" href="css/LI_common.css" />
+  <link rel="stylesheet" href="css/LI_news.css" />
+  <link rel="stylesheet" href="css/LI_page.css" />
+</head>
+<body>
+  <div id="LI_header"></div>
+
+  <main>
+    <section class="LI_page_head">
+      <div class="LI_container">
+        <p class="LI_page_kicker">Support</p>
+        <h1 class="LI_page_title">技术支持</h1>
+        <p class="LI_page_desc">查找使用指南、常见问题解答，或预约一对一技术支持</p>
+      </div>
+    </section>
+
+    <section class="LI_section">
+      <div class="LI_container">
+        <div class="LI_support_cards">
+          <a class="LI_support_card" href="store.html">
+            <div class="LI_support_card_icon"><svg class="LI_icon"><use href="images/LI_icons.svg#LI_icon_box"></use></svg></div>
+            <h3>订单与配送</h3>
+            <p>查看订单状态、配送进度与退换货政策</p>
+          </a>
+          <a class="LI_support_card" href="trade-in.html">
+            <div class="LI_support_card_icon"><svg class="LI_icon"><use href="images/LI_icons.svg#LI_icon_refresh"></use></svg></div>
+            <h3>以旧换新</h3>
+            <p>在线估价你的旧设备，抵扣新机费用</p>
+          </a>
+          <a class="LI_support_card" href="stores.html">
+            <div class="LI_support_card_icon"><svg class="LI_icon"><use href="images/LI_icons.svg#LI_icon_store"></use></svg></div>
+            <h3>零售店服务</h3>
+            <p>预约 Genius Bar 天才吧与 Today at Apple 课程</p>
+          </a>
+          <a class="LI_support_card" href="account.html">
+            <div class="LI_support_card_icon"><svg class="LI_icon"><use href="images/LI_icons.svg#LI_icon_user"></use></svg></div>
+            <h3>账户管理</h3>
+            <p>修改个人资料、查看收藏与订单记录</p>
+          </a>
+        </div>
+
+        <h2 style="text-align:center;font-size:22px;margin-bottom:8px;">常见问题</h2>
+        <div class="LI_faq_search">
+          <svg class="LI_icon"><use href="images/LI_icons.svg#LI_icon_search"></use></svg>
+          <input class="LI_input" id="LI_faq_keyword" type="search" placeholder="搜索常见问题，例如：保修、退货" autocomplete="off" />
+        </div>
+        <div class="LI_faq_list" id="LI_faq_list"></div>
+        <p class="LI_empty" id="LI_faq_empty" hidden>没有找到相关问题，试试其他关键字</p>
+
+        <div class="LI_support_contact">
+          <h2>需要更多帮助？</h2>
+          <p>Apple 支持团队随时为你服务，拨打 400-666-8800 或前往附近零售店</p>
+          <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+            <a class="LI_btn LI_btn_primary" href="stores.html">查找零售店</a>
+            <a class="LI_btn LI_btn_gray" href="news.html">浏览新闻</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="LI_footer"></div>
+
+  <script src="js/LI_api.js"></script>
+  <script src="js/LI_common.js"></script>
+  <script src="js/LI_support.js"></script>
+</body>
+</html>

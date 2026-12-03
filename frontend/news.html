@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<!-- 姓名：李佳明 | 学号：24001010216 | 时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="李佳明 | 24001010216" />
+  <meta name="description" content="Apple 官网模仿 —— 新闻室列表页，支持搜索与分页" />
+  <title>新闻室 · Apple 官网（模仿）· 李佳明 24001010216</title>
+  <link rel="stylesheet" href="css/LI_common.css" />
+  <link rel="stylesheet" href="css/LI_news.css" />
+</head>
+<body>
+  <div id="LI_header"></div>
+
+  <main>
+    <section class="LI_page_head">
+      <div class="LI_container">
+        <p class="LI_page_kicker">Newsroom</p>
+        <h1 class="LI_page_title">新闻室</h1>
+        <p class="LI_page_desc">来自 Apple 的最新产品、服务与活动动态</p>
+        <form class="LI_page_search" id="LI_news_search_form">
+          <svg class="LI_icon LI_page_search_icon"><use href="images/LI_icons.svg#LI_icon_search"></use></svg>
+          <input class="LI_input" id="LI_news_keyword" type="search" placeholder="搜索新闻标题、摘要或栏目" autocomplete="off" />
+          <button class="LI_btn LI_btn_primary LI_btn_small" type="submit">搜索</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="LI_section">
+      <div class="LI_container">
+        <p class="LI_news_count" id="LI_news_count">正在加载新闻…</p>
+        <div class="LI_news_grid" id="LI_news_list"></div>
+        <div class="LI_pagination" id="LI_news_pagination"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="LI_footer"></div>
+
+  <script src="js/LI_api.js"></script>
+  <script src="js/LI_common.js"></script>
+  <script src="js/LI_news.js"></script>
+</body>
+</html>

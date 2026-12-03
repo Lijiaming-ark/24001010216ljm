@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<!-- 姓名：李佳明 | 学号：24001010216 | 时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="李佳明 | 24001010216" />
+  <meta name="description" content="Apple 官网模仿 —— Apple Store 零售店查询，支持城市与关键字搜索" />
+  <title>零售店 · Apple 官网（模仿）· 李佳明 24001010216</title>
+  <link rel="stylesheet" href="css/LI_common.css" />
+  <link rel="stylesheet" href="css/LI_news.css" />
+  <link rel="stylesheet" href="css/LI_page.css" />
+</head>
+<body>
+  <div id="LI_header"></div>
+
+  <main>
+    <section class="LI_page_head">
+      <div class="LI_container">
+        <p class="LI_page_kicker">Apple Store</p>
+        <h1 class="LI_page_title">零售店</h1>
+        <p class="LI_page_desc">查找离你最近的 Apple Store，预约购物与技术支持服务</p>
+        <form class="LI_page_search" id="LI_store_search_form">
+          <svg class="LI_icon LI_page_search_icon"><use href="images/LI_icons.svg#LI_icon_search"></use></svg>
+          <input class="LI_input" id="LI_store_keyword" type="search" placeholder="搜索城市、门店名称或地址" autocomplete="off" />
+          <button class="LI_btn LI_btn_primary LI_btn_small" type="submit">搜索</button>
+        </form>
+        <div class="LI_store_filter" id="LI_city_chips">
+          <button class="LI_city_chip LI_is_active" type="button" data-city="">全部城市</button>
+          <button class="LI_city_chip" type="button" data-city="北京">北京</button>
+          <button class="LI_city_chip" type="button" data-city="上海">上海</button>
+          <button class="LI_city_chip" type="button" data-city="广州">广州</button>
+          <button class="LI_city_chip" type="button" data-city="深圳">深圳</button>
+          <button class="LI_city_chip" type="button" data-city="成都">成都</button>
+          <button class="LI_city_chip" type="button" data-city="杭州">杭州</button>
+          <button class="LI_city_chip" type="button" data-city="南京">南京</button>
+          <button class="LI_city_chip" type="button" data-city="大连">大连</button>
+          <button class="LI_city_chip" type="button" data-city="武汉">武汉</button>
+          <button class="LI_city_chip" type="button" data-city="重庆">重庆</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="LI_section">
+      <div class="LI_container">
+        <p class="LI_news_count" id="LI_store_count">正在加载门店…</p>
+        <div class="LI_store_grid" id="LI_store_list"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="LI_footer"></div>
+
+  <script src="js/LI_api.js"></script>
+  <script src="js/LI_common.js"></script>
+  <script src="js/LI_stores.js"></script>
+</body>
+</html>
