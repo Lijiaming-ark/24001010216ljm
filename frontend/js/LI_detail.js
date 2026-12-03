@@ -81,6 +81,8 @@
 
     document.title = LI_p.name + ' · Apple 官网（模仿）· 李佳明 24001010216';
     document.getElementById('LI_crumb_name').textContent = LI_p.name;
+    var LI_localTitle = document.getElementById('LI_localnav_title');
+    if (LI_localTitle) LI_localTitle.textContent = LI_p.name;
     document.getElementById('LI_detail_category').textContent = 'Apple · ' + (LI_p.category_name || '产品');
     document.getElementById('LI_detail_name').textContent = LI_p.name;
     document.getElementById('LI_detail_sub').textContent = LI_p.subtitle || '';
@@ -315,6 +317,25 @@
         document.querySelectorAll('.LI_tab_panel').forEach(function (panel) {
           panel.classList.toggle('LI_is_active', panel.id === 'LI_panel_' + LI_btn.dataset.tab);
         });
+      });
+    });
+
+    // 本地吸顶导航：点击切换对应选项卡并滚动定位
+    document.querySelectorAll('[data-localtab]').forEach(function (LI_localBtn) {
+      LI_localBtn.addEventListener('click', function () {
+        var LI_target = LI_localBtn.dataset.localtab;
+        document.querySelectorAll('[data-localtab]').forEach(function (item) {
+          item.classList.toggle('LI_is_active', item === LI_localBtn);
+        });
+        if (LI_target === 'buy') {
+          var LI_buy = document.getElementById('LI_btn_buy');
+          if (LI_buy) LI_buy.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          return;
+        }
+        var LI_tabBtn = document.querySelector('.LI_tab[data-tab="' + LI_target + '"]');
+        if (LI_tabBtn) LI_tabBtn.click();
+        var LI_tabs = document.querySelector('.LI_detail_tabs');
+        if (LI_tabs) LI_tabs.scrollIntoView({ behavior: 'smooth', block: 'start' });
       });
     });
   }

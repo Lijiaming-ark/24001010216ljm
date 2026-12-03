@@ -27,6 +27,66 @@
 }
 
 /* ------------------------------ 布局 ------------------------------ */
+/* Apple 风格产品分类章节导航 */
+.LI_chapter {
+  background: #fff;
+  border-bottom: 1px solid var(--LI_border);
+}
+
+.LI_chapter_inner {
+  width: min(1120px, 94vw);
+  margin: 0 auto;
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 12px 0;
+  scrollbar-width: none;
+}
+
+.LI_chapter_inner::-webkit-scrollbar {
+  display: none;
+}
+
+.LI_chapter_item {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  min-width: 80px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  color: var(--LI_text);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.LI_chapter_item:hover {
+  background: var(--LI_bg_alt);
+  color: var(--LI_blue);
+}
+
+.LI_chapter_item.LI_is_active {
+  color: var(--LI_blue);
+  font-weight: 600;
+}
+
+.LI_chapter_icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--LI_bg_alt);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--LI_text);
+}
+
+.LI_chapter_icon .LI_icon {
+  width: 18px;
+  height: 18px;
+}
+
 .LI_store_layout {
   display: grid;
   grid-template-columns: 220px minmax(0, 1fr);

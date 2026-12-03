@@ -106,6 +106,10 @@
     document.querySelectorAll('#LI_filter_categories .LI_filter_item').forEach(function (btn) {
       btn.classList.toggle('LI_is_active', (btn.dataset.slug || '') === LI_state.categorySlug);
     });
+    document.querySelectorAll('#LI_chapter .LI_chapter_item').forEach(function (item) {
+      var LI_slug = (item.getAttribute('href') || '').split('categorySlug=')[1] || '';
+      item.classList.toggle('LI_is_active', LI_slug === LI_state.categorySlug);
+    });
     document.querySelectorAll('#LI_filter_price .LI_filter_item').forEach(function (btn) {
       var LI_same = (btn.dataset.min || '') === LI_state.minPrice && (btn.dataset.max || '') === LI_state.maxPrice;
       btn.classList.toggle('LI_is_active', LI_same);
