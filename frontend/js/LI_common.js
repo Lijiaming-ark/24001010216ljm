@@ -195,39 +195,46 @@
 
   var LI_FOOTER_COLS = [
     {
-      title: '选购与了解',
+      title: '选购及了解',
       links: [
         ['商店', 'store.html'],
         ['Mac', 'store.html?categorySlug=mac'],
         ['iPad', 'store.html?categorySlug=ipad'],
-        ['iPhone', 'store.html?categorySlug=iphone']
-      ]
-    },
-    {
-      title: '更多产品',
-      links: [
-        ['Apple Watch', 'store.html?categorySlug=watch'],
+        ['iPhone', 'store.html?categorySlug=iphone'],
+        ['Watch', 'store.html?categorySlug=watch'],
+        ['Vision', 'store.html?categorySlug=vision'],
         ['AirPods', 'store.html?categorySlug=airpods'],
-        ['Vision Pro', 'store.html?categorySlug=vision'],
         ['配件', 'store.html?categorySlug=accessories']
       ]
     },
     {
       title: '账户',
       links: [
+        ['管理你的 Apple 账户', 'account.html'],
+        ['Apple Store 账户', 'login.html'],
+        ['我的订单', 'account.html#orders'],
+        ['我的收藏', 'account.html#favorites'],
         ['登录', 'login.html'],
-        ['注册', 'register.html'],
-        ['我的账户', 'account.html'],
-        ['我的订单', 'account.html#orders']
+        ['注册', 'register.html']
       ]
     },
     {
-      title: '服务与支持',
+      title: '娱乐',
       links: [
-        ['技术支持', 'support.html'],
-        ['零售店', 'stores.html'],
+        ['新闻室', 'news.html'],
+        ['Apple Store 活动', 'stores.html'],
         ['以旧换新', 'trade-in.html'],
-        ['新闻室', 'news.html']
+        ['技术支持', 'support.html']
+      ]
+    },
+    {
+      title: 'Apple Store 商店',
+      links: [
+        ['查找零售店', 'stores.html'],
+        ['Genius Bar 技术支持', 'support.html'],
+        ['以旧换新', 'trade-in.html'],
+        ['购物帮助', 'support.html'],
+        ['订单状态', 'account.html#orders']
       ]
     },
     {
