@@ -43,25 +43,29 @@
     }, 2200);
   }
 
-  var LI_NAV_LINKS = [
-    { text: 'iPhone', href: 'store.html?categorySlug=iphone' },
-    { text: 'Mac', href: 'store.html?categorySlug=mac' },
-    { text: 'iPad', href: 'store.html?categorySlug=ipad' },
-    { text: 'Watch', href: 'store.html?categorySlug=watch' },
-    { text: 'AirPods', href: 'store.html?categorySlug=airpods' },
-    { text: 'Vision', href: 'store.html?categorySlug=vision' },
-    { text: '配件', href: 'store.html?categorySlug=accessories' },
-    { text: '技术支持', href: 'support.html' },
-    { text: '零售店', href: 'stores.html' }
+  // 对齐 Apple 官网顶部导航的分类顺序（Apple 标志单独渲染在左侧）
+  var LI_NAV_MENU = [
+    { text: '商店', href: 'store.html', panel: { title: '选购', links: [['商店首页', 'store.html'], ['全部产品', 'store.html'], ['以旧换新', 'trade-in.html'], ['订单状态', 'account.html#orders']] } },
+    { text: 'Mac', href: 'store.html?categorySlug=mac', panel: { title: '探索 Mac', links: [['选购全部 Mac', 'store.html?categorySlug=mac'], ['MacBook Air', 'store.html?categorySlug=mac'], ['MacBook Pro', 'store.html?categorySlug=mac'], ['iMac', 'store.html?categorySlug=mac'], ['配件', 'store.html?categorySlug=accessories']] } },
+    { text: 'iPad', href: 'store.html?categorySlug=ipad', panel: { title: '探索 iPad', links: [['选购全部 iPad', 'store.html?categorySlug=ipad'], ['iPad Pro', 'store.html?categorySlug=ipad'], ['iPad Air', 'store.html?categorySlug=ipad'], ['Apple Pencil', 'store.html?categorySlug=accessories']] } },
+    { text: 'iPhone', href: 'store.html?categorySlug=iphone', panel: { title: '探索 iPhone', links: [['选购全部 iPhone', 'store.html?categorySlug=iphone'], ['iPhone 17 Pro', 'store.html?categorySlug=iphone'], ['iPhone Air', 'store.html?categorySlug=iphone'], ['配件', 'store.html?categorySlug=accessories']] } },
+    { text: 'Watch', href: 'store.html?categorySlug=watch', panel: { title: '探索 Watch', links: [['选购全部 Apple Watch', 'store.html?categorySlug=watch'], ['Apple Watch Ultra 3', 'store.html?categorySlug=watch'], ['Apple Watch Series 11', 'store.html?categorySlug=watch'], ['表带', 'store.html?categorySlug=accessories']] } },
+    { text: 'AirPods', href: 'store.html?categorySlug=airpods', panel: { title: '探索 AirPods', links: [['选购全部 AirPods', 'store.html?categorySlug=airpods'], ['AirPods Pro 3', 'store.html?categorySlug=airpods'], ['AirPods Max', 'store.html?categorySlug=airpods']] } },
+    { text: '家居', href: 'store.html?categorySlug=accessories', panel: { title: '家居', links: [['HomePod', 'store.html?categorySlug=accessories'], ['配件', 'store.html?categorySlug=accessories'], ['零售店', 'stores.html']] } },
+    { text: '娱乐', href: 'news.html', panel: { title: '娱乐', links: [['新闻室', 'news.html'], ['Apple Store 活动', 'stores.html'], ['以旧换新', 'trade-in.html']] } },
+    { text: '配件', href: 'store.html?categorySlug=accessories', panel: { title: '配件', links: [['选购全部配件', 'store.html?categorySlug=accessories'], ['MagSafe 充电', 'store.html?categorySlug=accessories'], ['保护壳', 'store.html?categorySlug=accessories']] } },
+    { text: '技术支持', href: 'support.html', panel: { title: '支持', links: [['技术支持', 'support.html'], ['零售店', 'stores.html'], ['保修与维修', 'support.html']] } }
   ];
 
   function LI_renderHeader() {
     var LI_slot = document.getElementById('LI_header');
     if (!LI_slot) return;
     var LI_user = window.LI_API.getUser();
-    var LI_links = LI_NAV_LINKS.map(function (item) {
-      var LI_active = window.location.pathname.indexOf(item.href.split('?')[0]) > -1 && item.href.indexOf('?') === -1;
-      return '<li><a class="LI_nav_link' + (LI_active ? ' LI_is_active' : '') + '" href="' + item.href + '">' + item.text + '</a></li>';
+    var LI_links = LI_NAV_MENU.map(function (item, index) {
+      var LI_path = item.href.split('?')[0];
+      var LI_active = window.location.pathname.indexOf(LI_path) > -1 && item.href.indexOf('?') === -1;
+      return '<li><a class="LI_nav_link' + (LI_active ? ' LI_is_active' : '') + '"' +
+        ' data-panel="' + index + '" href="' + item.href + '">' + item.text + '</a></li>';
     }).join('');
 
     LI_slot.innerHTML = [
@@ -75,11 +79,36 @@
       '      <a class="LI_nav_icon_btn" href="' + (LI_user ? 'account.html' : 'login.html') + '" aria-label="账户">' + LI_icon('user') + '</a>',
       '    </div>',
       '  </div>',
+      '  <div class="LI_flyout" id="LI_flyout"><div class="LI_flyout_inner" id="LI_flyout_inner"></div></div>',
       '</header>'
     ].join('');
 
     LI_buildSearchOverlay();
     LI_bindNav();
+  }
+
+  function LI_flyoutHtml(panel) {
+    var LI_items = panel.links.map(function (link) {
+      return '<li><a href="' + link[1] + '">' + link[0] + '</a></li>';
+    }).join('');
+    return '<div class="LI_flyout_col">' +
+      '<h5>' + panel.title + '</h5>' +
+      '<ul>' + LI_items + '</ul>' +
+      '</div>';
+  }
+
+  function LI_openFlyout(index) {
+    var LI_menu = LI_NAV_MENU[index];
+    var LI_box = document.getElementById('LI_flyout');
+    var LI_inner = document.getElementById('LI_flyout_inner');
+    if (!LI_menu || !LI_box || !LI_inner) return;
+    LI_inner.innerHTML = LI_flyoutHtml(LI_menu.panel);
+    LI_box.classList.add('LI_is_open');
+  }
+
+  function LI_closeFlyout() {
+    var LI_box = document.getElementById('LI_flyout');
+    if (LI_box) LI_box.classList.remove('LI_is_open');
   }
 
   function LI_buildSearchOverlay() {
@@ -145,8 +174,18 @@
     window.addEventListener('scroll', LI_onScroll, { passive: true });
     LI_onScroll();
 
+    // 悬停/聚焦展开 Apple 风格大菜单
+    if (LI_nav) {
+      LI_nav.querySelectorAll('.LI_nav_link[data-panel]').forEach(function (LI_link) {
+        var LI_index = Number(LI_link.dataset.panel);
+        LI_link.addEventListener('mouseenter', function () { LI_openFlyout(LI_index); });
+        LI_link.addEventListener('focus', function () { LI_openFlyout(LI_index); });
+      });
+      LI_nav.addEventListener('mouseleave', LI_closeFlyout);
+    }
+
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') LI_closeSearch();
+      if (e.key === 'Escape') { LI_closeSearch(); LI_closeFlyout(); }
       if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
         e.preventDefault();
         LI_openSearch();
@@ -158,22 +197,19 @@
     {
       title: '选购与了解',
       links: [
-        ['iPhone', 'store.html?categorySlug=iphone'],
+        ['商店', 'store.html'],
         ['Mac', 'store.html?categorySlug=mac'],
         ['iPad', 'store.html?categorySlug=ipad'],
-        ['Apple Watch', 'store.html?categorySlug=watch'],
-        ['AirPods', 'store.html?categorySlug=airpods'],
-        ['Vision', 'store.html?categorySlug=vision']
+        ['iPhone', 'store.html?categorySlug=iphone']
       ]
     },
     {
-      title: '服务与支持',
+      title: '更多产品',
       links: [
-        ['技术支持', 'support.html'],
-        ['零售店', 'stores.html'],
-        ['以旧换新', 'trade-in.html'],
-        ['新闻室', 'news.html'],
-        ['产品列表', 'store.html']
+        ['Apple Watch', 'store.html?categorySlug=watch'],
+        ['AirPods', 'store.html?categorySlug=airpods'],
+        ['Vision Pro', 'store.html?categorySlug=vision'],
+        ['配件', 'store.html?categorySlug=accessories']
       ]
     },
     {
@@ -182,8 +218,16 @@
         ['登录', 'login.html'],
         ['注册', 'register.html'],
         ['我的账户', 'account.html'],
-        ['我的订单', 'account.html#orders'],
-        ['我的收藏', 'account.html#favorites']
+        ['我的订单', 'account.html#orders']
+      ]
+    },
+    {
+      title: '服务与支持',
+      links: [
+        ['技术支持', 'support.html'],
+        ['零售店', 'stores.html'],
+        ['以旧换新', 'trade-in.html'],
+        ['新闻室', 'news.html']
       ]
     },
     {

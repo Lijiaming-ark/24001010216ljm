@@ -101,12 +101,12 @@ img {
 .LI_nav_links {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 17px;
   list-style: none;
 }
 
 .LI_nav_link {
-  font-size: 12.5px;
+  font-size: 12px;
   color: rgba(29, 29, 31, 0.86);
   transition: color 0.2s ease;
   white-space: nowrap;
@@ -140,6 +140,57 @@ img {
 .LI_nav_icon_btn:hover {
   color: #000;
   background: rgba(0, 0, 0, 0.05);
+}
+
+/* Apple 风格大菜单（悬停导航展开） */
+.LI_flyout {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: var(--LI_nav_h);
+  z-index: 99;
+  background: rgba(251, 251, 253, 0.98);
+  backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 22px 40px rgba(0, 0, 0, 0.08);
+  display: none;
+}
+
+.LI_flyout.LI_is_open {
+  display: block;
+  animation: LI_fade_in 0.2s ease both;
+}
+
+.LI_flyout_inner {
+  width: min(1120px, 94vw);
+  margin: 0 auto;
+  padding: 26px 0 30px;
+  display: flex;
+  gap: 70px;
+}
+
+.LI_flyout_col h5 {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--LI_sub);
+  margin-bottom: 12px;
+}
+
+.LI_flyout_col ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.LI_flyout_col a {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--LI_text);
+}
+
+.LI_flyout_col a:hover {
+  color: var(--LI_blue);
 }
 
 /* 搜索浮层 */
@@ -617,7 +668,7 @@ img {
 
 .LI_footer_cols {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 24px;
   padding-bottom: 26px;
   border-bottom: 1px solid var(--LI_border);
