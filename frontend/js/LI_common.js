@@ -299,6 +299,7 @@
       '        <a href="support.html">使用条款</a>',
       '        <a href="support.html">销售政策</a>',
       '        <a href="support.html">法律信息</a>',
+      '        <a href="admin/login.html">管理后台</a>',
       '        <a href="sitemap.html">网站地图</a>',
       '      </span>',
       '      <span>中国大陆</span>',

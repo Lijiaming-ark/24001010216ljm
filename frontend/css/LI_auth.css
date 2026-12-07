@@ -124,6 +124,14 @@
   border-radius: 10px;
 }
 
+.LI_auth_demo a {
+  color: var(--LI_blue);
+}
+
+.LI_auth_demo a:hover {
+  text-decoration: underline;
+}
+
 .LI_checkbox {
   display: flex;
   align-items: center;

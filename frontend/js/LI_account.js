@@ -51,6 +51,9 @@
     document.getElementById('LI_account_role').textContent =
       user.role === 'admin' ? '管理员' : '普通用户';
 
+    var LI_adminEntry = document.getElementById('LI_account_admin_entry');
+    if (LI_adminEntry) LI_adminEntry.hidden = user.role !== 'admin';
+
     document.getElementById('LI_profile_username').value = user.username || '';
     document.getElementById('LI_profile_nickname').value = user.nickname || '';
     document.getElementById('LI_profile_phone').value = user.phone || '';
