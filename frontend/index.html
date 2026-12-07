@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 姓名：李佳明 | 学号：24001010216 | 时间：2026-12-03 | 大模型：豆包 -->
+<!-- 姓名：李佳明 | 学号：24001010216 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash -->
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
@@ -10,119 +10,170 @@
   <link rel="stylesheet" href="css/LI_common.css" />
   <link rel="stylesheet" href="css/LI_home.css" />
 </head>
-<body>
+<body class="LI_home_page">
   <div id="LI_header"></div>
 
   <main class="LI_home_main">
-    <section class="LI_ribbon">
-      <h2 class="LI_ribbon_title">好礼正中心意</h2>
-      <p class="LI_ribbon_sub">来这选佳节好礼，绝配每位亲友。</p>
-      <div class="LI_links">
-        <a class="LI_link" href="store.html">选购好礼
-          <svg class="LI_icon"><use href="images/LI_icons.svg#LI_icon_chevron_right"></use></svg>
-        </a>
-      </div>
-      <div class="LI_ribbon_collage">
-        <img src="images/LI_home_gift.jpg" alt="佳节好礼" />
-      </div>
-    </section>
-
-    <section class="LI_stage LI_stage_light">
-      <h1 class="LI_stage_title">iPhone</h1>
-      <p class="LI_stage_sub">来见见 iPhone 迄今最强阵容</p>
-      <div class="LI_links">
-        <a class="LI_link" href="detail.html?id=16">进一步了解
-          <svg class="LI_icon"><use href="images/LI_icons.svg#LI_icon_chevron_right"></use></svg>
-        </a>
-        <a class="LI_link" href="store.html?categorySlug=iphone">选购 iPhone
-          <svg class="LI_icon"><use href="images/LI_icons.svg#LI_icon_chevron_right"></use></svg>
-        </a>
-      </div>
-      <a class="LI_stage_media" href="detail.html?id=16">
-        <img src="images/LI_hero_iphone.jpg" alt="iPhone" />
-      </a>
-    </section>
-
-    <section class="LI_stage LI_stage_light">
-      <h2 class="LI_stage_title">MacBook Neo</h2>
-      <p class="LI_stage_sub">这个 Mac，好赞好超值。</p>
-      <div class="LI_links">
-        <a class="LI_link" href="store.html?categorySlug=mac">进一步了解
-          <svg class="LI_icon"><use href="images/LI_icons.svg#LI_icon_chevron_right"></use></svg>
-        </a>
-        <a class="LI_link" href="store.html?categorySlug=mac">购买
-          <svg class="LI_icon"><use href="images/LI_icons.svg#LI_icon_chevron_right"></use></svg>
-        </a>
-      </div>
-      <a class="LI_stage_media" href="store.html?categorySlug=mac">
-        <img src="images/LI_hero_mac.png" alt="MacBook Neo" />
-      </a>
-    </section>
-
-    <div class="LI_grid">
-      <section class="LI_card LI_card_full">
-        <h2 class="LI_card_title">iPad</h2>
-        <p class="LI_card_sub">现由 A16 芯片高速加持，<br />存储容量两倍起步。</p>
-        <div class="LI_links">
-          <a class="LI_link" href="detail.html?id=8">进一步了解</a>
-          <a class="LI_link" href="store.html?categorySlug=ipad">购买</a>
+    <div class="LI_home_heroes">
+      <section class="LI_home_tile LI_home_tile_hero LI_home_tile_iphone" data-tile-id="iphone-family">
+        <div class="LI_home_tile_content">
+          <h2 class="LI_home_tile_headline">iPhone</h2>
+          <p class="LI_home_tile_subhead">来见见 iPhone 迄今最强阵容</p>
+          <div class="LI_home_tile_ctas">
+            <a class="LI_home_cta LI_home_cta_primary" href="detail.html?id=16">进一步了解</a>
+            <a class="LI_home_cta LI_home_cta_secondary" href="store.html?categorySlug=iphone">选购 iPhone</a>
+          </div>
         </div>
-        <img class="LI_card_bg" src="images/LI_home_ipad.jpg" alt="iPad" />
+        <picture class="LI_home_tile_media">
+          <source media="(max-width: 1068px)" srcset="images/LI_home_iphone_mediumtall.jpg" />
+          <img src="images/LI_home_iphone_largetall.jpg" alt="iPhone 家族" />
+        </picture>
       </section>
 
-      <section class="LI_card LI_card_dark LI_card_full">
-        <h2 class="LI_card_title">Apple Watch Series 12</h2>
-        <p class="LI_card_sub">拥有 Apple Watch 迄今最先进的<br />心率感测技术</p>
-        <div class="LI_links">
-          <a class="LI_link LI_link_light" href="detail.html?id=9">进一步了解</a>
-          <a class="LI_link LI_link_light" href="store.html?categorySlug=watch">购买</a>
+      <section class="LI_home_tile LI_home_tile_hero LI_home_tile_gift LI_home_tile_dark" data-tile-id="holiday-2026">
+        <div class="LI_home_tile_content">
+          <div class="LI_home_tile_copy">
+            <h2 class="LI_home_tile_headline">好礼正中心意</h2>
+            <p class="LI_home_tile_subhead">来这选佳节好礼，绝配每位亲友。</p>
+          </div>
+          <div class="LI_home_tile_ctas">
+            <a class="LI_home_cta LI_home_cta_primary" href="store.html">选购好礼</a>
+          </div>
         </div>
-        <img class="LI_card_bg" src="images/LI_home_watch.jpg" alt="Apple Watch Series 12" />
+        <picture class="LI_home_tile_media">
+          <source media="(max-width: 1068px)" srcset="images/LI_home_gift_mediumtall.jpg" />
+          <img src="images/LI_home_gift_largetall.jpg" alt="佳节好礼" />
+        </picture>
       </section>
 
-      <section class="LI_card">
-        <h2 class="LI_card_title">AirPods Pro 3</h2>
-        <p class="LI_card_sub">入耳式主动降噪，入主新声代。</p>
-        <div class="LI_links">
-          <a class="LI_link" href="detail.html?id=11">进一步了解</a>
-          <a class="LI_link" href="store.html?categorySlug=airpods">购买</a>
+      <section class="LI_home_tile LI_home_tile_hero LI_home_tile_ipad" data-tile-id="ipad">
+        <div class="LI_home_tile_content">
+          <h2 class="LI_home_tile_headline">iPad</h2>
+          <p class="LI_home_tile_subhead">现由 A16 芯片高速加持，<br />存储容量两倍起步。</p>
+          <div class="LI_home_tile_ctas">
+            <a class="LI_home_cta LI_home_cta_primary" href="detail.html?id=8">进一步了解</a>
+            <a class="LI_home_cta LI_home_cta_secondary" href="store.html?categorySlug=ipad">购买</a>
+          </div>
         </div>
-        <img class="LI_card_img" src="images/LI_airpods_pro3.png" alt="AirPods Pro 3" />
-      </section>
-
-      <section class="LI_card">
-        <h2 class="LI_card_title">MacBook Air</h2>
-        <p class="LI_card_sub">强势动力现来自 M5</p>
-        <div class="LI_links">
-          <a class="LI_link" href="detail.html?id=5">进一步了解</a>
-          <a class="LI_link" href="store.html?categorySlug=mac">购买</a>
-        </div>
-        <img class="LI_card_img" src="images/LI_macbook_air.png" alt="MacBook Air" />
-      </section>
-
-      <section class="LI_card">
-        <h2 class="LI_card_title">iPad mini</h2>
-        <p class="LI_card_sub">何止厉害一点点</p>
-        <div class="LI_links">
-          <a class="LI_link" href="store.html?categorySlug=ipad">进一步了解</a>
-          <a class="LI_link" href="store.html?categorySlug=ipad">购买</a>
-        </div>
-        <img class="LI_card_img" src="images/LI_ipad_mini.png" alt="iPad mini" />
-      </section>
-
-      <section class="LI_card">
-        <h2 class="LI_card_title">Apple Trade In 换购计划</h2>
-        <p class="LI_card_sub">用 iPhone 13 或后续机型来换购，可享预计为 RMB 900 至 RMB 7800 的折抵优惠<sup>1</sup>。</p>
-        <div class="LI_links">
-          <a class="LI_link" href="trade-in.html">获取折抵估价
-            <svg class="LI_icon"><use href="images/LI_icons.svg#LI_icon_chevron_right"></use></svg>
-          </a>
-        </div>
-        <img class="LI_card_img" src="images/LI_store.png" alt="Apple Trade In 换购计划" />
+        <picture class="LI_home_tile_media">
+          <source media="(max-width: 1068px)" srcset="images/LI_home_ipad_mediumtall.jpg" />
+          <img src="images/LI_home_ipad_largetall.jpg" alt="iPad" />
+        </picture>
       </section>
     </div>
 
-    <p class="LI_home_note">1. 折抵金额取决于你换购的设备是否符合条件、其配置及状况。实际折抵金额以最终估价为准。</p>
+    <div class="LI_home_promos">
+      <section class="LI_home_tile LI_home_tile_promo" data-tile-id="airpods-pro-3">
+        <div class="LI_home_tile_content">
+          <h3 class="LI_home_tile_headline">AirPods Pro 3</h3>
+          <p class="LI_home_tile_subhead">入耳式主动降噪，入主新声代。</p>
+          <div class="LI_home_tile_ctas">
+            <a class="LI_home_cta LI_home_cta_primary" href="detail.html?id=11">进一步了解</a>
+            <a class="LI_home_cta LI_home_cta_secondary" href="store.html?categorySlug=airpods">购买</a>
+          </div>
+        </div>
+        <picture class="LI_home_tile_media">
+          <source media="(max-width: 1068px)" srcset="images/LI_home_airpods_medium.jpg" />
+          <img src="images/LI_home_airpods_large.jpg" alt="AirPods Pro 3" />
+        </picture>
+      </section>
+
+      <section class="LI_home_tile LI_home_tile_promo LI_home_tile_dark LI_home_tile_watch" data-tile-id="apple-watch-series-12">
+        <div class="LI_home_tile_content">
+          <h3 class="LI_home_tile_headline LI_home_tile_logo">
+            <picture>
+              <source media="(max-width: 1068px)" srcset="images/LI_home_watch_logo_medium.png" />
+              <img src="images/LI_home_watch_logo_large.png" alt="Apple Watch Series 12" />
+            </picture>
+          </h3>
+          <div class="LI_home_tile_bottom">
+            <p class="LI_home_tile_subhead">拥有 Apple Watch 迄今最先进的心率感测技术</p>
+            <div class="LI_home_tile_ctas">
+              <a class="LI_home_cta LI_home_cta_primary" href="detail.html?id=9">进一步了解</a>
+              <a class="LI_home_cta LI_home_cta_secondary" href="store.html?categorySlug=watch">购买</a>
+            </div>
+          </div>
+        </div>
+        <picture class="LI_home_tile_media">
+          <source media="(max-width: 1068px)" srcset="images/LI_home_watch_medium.jpg" />
+          <img src="images/LI_home_watch_large.jpg" alt="Apple Watch Series 12" />
+        </picture>
+      </section>
+
+      <section class="LI_home_tile LI_home_tile_promo" data-tile-id="macbook-neo">
+        <div class="LI_home_tile_content">
+          <h3 class="LI_home_tile_headline">MacBook Neo</h3>
+          <p class="LI_home_tile_subhead">这个 Mac，好赞好超值。</p>
+          <div class="LI_home_tile_ctas">
+            <a class="LI_home_cta LI_home_cta_primary" href="store.html?categorySlug=mac">进一步了解</a>
+            <a class="LI_home_cta LI_home_cta_secondary" href="store.html?categorySlug=mac">购买</a>
+          </div>
+        </div>
+        <picture class="LI_home_tile_media">
+          <source media="(max-width: 1068px)" srcset="images/LI_home_macbook_neo_medium.jpg" />
+          <img src="images/LI_home_macbook_neo_large.jpg" alt="MacBook Neo" />
+        </picture>
+      </section>
+
+      <section class="LI_home_tile LI_home_tile_promo" data-tile-id="ipad-air-m4">
+        <div class="LI_home_tile_content">
+          <h3 class="LI_home_tile_headline LI_home_tile_logo">
+            <picture>
+              <source media="(max-width: 1068px)" srcset="images/LI_home_ipad_air_logo_medium.png" />
+              <img src="images/LI_home_ipad_air_logo_large.png" alt="iPad Air" />
+            </picture>
+          </h3>
+          <p class="LI_home_tile_subhead LI_home_tile_subhead_tight">强势动力现来自 M4</p>
+          <div class="LI_home_tile_ctas">
+            <a class="LI_home_cta LI_home_cta_primary" href="store.html?categorySlug=ipad">进一步了解</a>
+            <a class="LI_home_cta LI_home_cta_secondary" href="store.html?categorySlug=ipad">购买</a>
+          </div>
+        </div>
+        <picture class="LI_home_tile_media">
+          <source media="(max-width: 1068px)" srcset="images/LI_home_ipad_air_medium.jpg" />
+          <img src="images/LI_home_ipad_air_large.jpg" alt="iPad Air" />
+        </picture>
+      </section>
+
+      <section class="LI_home_tile LI_home_tile_promo" data-tile-id="macbook-air-m5">
+        <div class="LI_home_tile_content">
+          <h3 class="LI_home_tile_headline">MacBook Air</h3>
+          <p class="LI_home_tile_subhead">强势动力现来自 M5</p>
+          <div class="LI_home_tile_ctas">
+            <a class="LI_home_cta LI_home_cta_primary" href="detail.html?id=5">进一步了解</a>
+            <a class="LI_home_cta LI_home_cta_secondary" href="store.html?categorySlug=mac">购买</a>
+          </div>
+        </div>
+        <picture class="LI_home_tile_media">
+          <source media="(max-width: 1068px)" srcset="images/LI_home_macbook_air_medium.jpg" />
+          <img src="images/LI_home_macbook_air_large.jpg" alt="MacBook Air" />
+        </picture>
+      </section>
+
+      <section class="LI_home_tile LI_home_tile_promo LI_home_tile_tradein" data-tile-id="iphone-tradein">
+        <div class="LI_home_tile_content">
+          <h3 class="LI_home_tile_headline LI_home_tile_logo">
+            <picture>
+              <source media="(max-width: 1068px)" srcset="images/LI_home_tradein_logo_medium.png" />
+              <img src="images/LI_home_tradein_logo_large.png" alt="Apple Trade In 换购计划" />
+            </picture>
+          </h3>
+          <p class="LI_home_tile_subhead">用 iPhone 13 或后续机型来换购，可享预计为 RMB 900 至 RMB 7800 的折抵优惠<sup>1</sup>。</p>
+          <div class="LI_home_tile_ctas">
+            <a class="LI_home_cta LI_home_cta_primary" href="trade-in.html">获取折抵估价</a>
+          </div>
+        </div>
+        <picture class="LI_home_tile_media">
+          <source media="(max-width: 1068px)" srcset="images/LI_home_tradein_medium.jpg" />
+          <img src="images/LI_home_tradein_large.jpg" alt="Apple Trade In 换购计划" />
+        </picture>
+      </section>
+    </div>
+
+    <div class="LI_home_note_band">
+      <p class="LI_home_note">1. 折抵换购服务由 Apple 的折抵服务合作伙伴提供。折抵金额报价仅为预估价，实际折抵金额可能低于预估价值，具体金额取决于设备的状况、配置、推出年份，以及发售国家或地区。并非所有设备均有资格获得第三方折抵服务合作伙伴提供的设备折抵金额或 Apple 提供的购新优惠。年满 18 周岁及以上者才可参与本计划。现有设备的折抵金额可用于折抵购买新的 Apple 设备。实际折抵金额取决于收到的符合折抵条件的设备情况是否与评估报价时你提供的设备描述相符合。可能需按照新设备的全额售价缴纳增值税。店内折抵需出示政府颁发并附有照片的有效身份证件 (当地法律可能会要求存储该信息)。该服务可能仅在部分 Apple Store 零售店提供，在线换购和店内换购的折抵金额可能有所不同。某些 Apple Store 零售店可能有不同要求。Apple 的折抵服务合作伙伴保留出于任何原因拒绝、取消任何折抵交易或限制任何设备 (及其数量) 的权利。如需获得有关折抵及设备回收服务的更多信息，请咨询 Apple 的折抵服务合作伙伴。需要遵守 Apple 的折抵服务合作伙伴的其他条款。</p>
+      <p class="LI_home_note">功能可能会有所变化。某些功能、应用软件和服务可能仅适用于部分地区或语言。</p>
+    </div>
   </main>
 
   <div id="LI_footer"></div>

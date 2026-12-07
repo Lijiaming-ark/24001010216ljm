@@ -1,189 +1,442 @@
-/* 姓名：李佳明 | 学号：24001010216 | 时间：2026-12-03 | 大模型：豆包 */
+/* 姓名：李佳明 | 学号：24001010216 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash */
 
-/* -------------------- 首页：对齐 apple.com.cn 当前版式 -------------------- */
-.LI_home_main {
+/* ------------------------------------------------------------------
+   首页：按 apple.com.cn 当前首页实测数据还原
+   参考视口：1440×900、1024×768（DPR 1）
+   所有规则都限定在 body.LI_home_page 下，避免影响其他页面
+------------------------------------------------------------------- */
+
+body.LI_home_page {
+  --LI_nav_h: 44px;
+  background: #fff;
+}
+
+/* 顶部导航：内容宽 1024，高 44 */
+body.LI_home_page .LI_nav {
+  border-bottom: 0;
+}
+
+body.LI_home_page .LI_nav_inner {
+  width: 100%;
+  max-width: 1024px;
+  padding: 0 22px;
+}
+
+body.LI_home_page .LI_nav_brand {
+  width: 30px;
+  height: 44px;
+  margin-left: -8px;
+  justify-content: center;
+}
+
+body.LI_home_page .LI_nav_brand .LI_icon {
+  width: 16px;
+  height: 18px;
+}
+
+body.LI_home_page .LI_nav_links {
+  flex: 1 1 auto;
+  justify-content: space-between;
+  gap: 0;
+  padding: 0 10px 0 13px;
+}
+
+body.LI_home_page .LI_nav_link {
+  font-size: 12px;
+  letter-spacing: -0.01em;
+  color: rgba(0, 0, 0, 0.8);
+}
+
+body.LI_home_page .LI_nav_icons {
+  gap: 16px;
+}
+
+/* 首页主体 */
+body.LI_home_page .LI_home_main {
   background: #fff;
   overflow: hidden;
 }
 
-/* 顶部节日礼遇横幅 */
-.LI_ribbon {
-  position: relative;
-  padding: 46px 20px 0;
-  text-align: center;
-  background: linear-gradient(180deg, #f3eeff 0%, #f7f3ff 55%, #fbfbfd 100%);
+body.LI_home_page .LI_home_heroes {
+  display: grid;
+  gap: 12px;
 }
 
-.LI_ribbon_title {
-  font-size: clamp(32px, 4.4vw, 46px);
-  font-weight: 700;
-  letter-spacing: -0.015em;
-  line-height: 1.06;
-}
-
-.LI_ribbon_sub {
-  margin-top: 10px;
-  font-size: clamp(16px, 1.8vw, 21px);
-  color: var(--LI_text);
-}
-
-.LI_ribbon .LI_links {
-  margin-top: 14px;
-}
-
-.LI_ribbon_collage {
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  margin-top: 24px;
-}
-
-.LI_ribbon_collage img {
-  width: 100%;
-  max-width: 1600px;
-  height: auto;
-  display: block;
-}
-
-/* 全幅主推位 */
-.LI_stage {
-  padding: 56px 20px 0;
-  text-align: center;
-  background: #fbfbfd;
-}
-
-.LI_stage + .LI_stage {
-  margin-top: 12px;
-}
-
-.LI_stage_light {
-  background: #fbfbfd;
-}
-
-.LI_stage_title {
-  font-size: clamp(36px, 5.6vw, 56px);
-  font-weight: 700;
-  letter-spacing: -0.012em;
-  line-height: 1.05;
-}
-
-.LI_stage_sub {
-  margin-top: 8px;
-  font-size: clamp(17px, 2.2vw, 26px);
-  font-weight: 400;
-  letter-spacing: -0.005em;
-}
-
-.LI_stage .LI_links {
-  margin-top: 16px;
-}
-
-.LI_stage_media {
-  display: block;
-  margin-top: 22px;
-}
-
-.LI_stage_media img {
-  width: 100%;
-  max-width: 1480px;
-  margin: 0 auto;
-  object-fit: contain;
-}
-
-/* 双列磁贴 */
-.LI_grid {
+body.LI_home_page .LI_home_promos {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
   padding: 12px;
-  max-width: 1480px;
-  margin: 0 auto;
 }
 
-.LI_card {
+/* 磁贴通用 */
+body.LI_home_page .LI_home_tile {
   position: relative;
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  min-height: 580px;
-  padding: 44px 30px 0;
-  background: #f5f5f7;
+  justify-content: center;
   overflow: hidden;
+  background: #f5f5f7;
+  color: #1d1d1f;
 }
 
-.LI_card_dark {
+body.LI_home_page .LI_home_tile_dark {
   background: #000;
   color: #f5f5f7;
 }
 
-.LI_card_title {
-  font-size: clamp(28px, 3.2vw, 40px);
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  line-height: 1.1;
+/* 整幅主推位：1440 高 692，1024 高 650 */
+body.LI_home_page .LI_home_tile_hero {
+  height: 692px;
+  padding: 56px 0 63px;
 }
 
-.LI_card_sub {
-  margin-top: 8px;
-  font-size: clamp(15px, 1.6vw, 19px);
-  line-height: 1.4;
-  max-width: 480px;
+/* 双列促销位：1440 高 580，1024 高 490 */
+body.LI_home_page .LI_home_tile_promo {
+  height: 580px;
+  padding: 53px 0 60px;
 }
 
-.LI_card .LI_links {
+/* 文案层 */
+body.LI_home_page .LI_home_tile_content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  text-align: center;
+}
+
+body.LI_home_page .LI_home_tile_copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+body.LI_home_page .LI_home_tile_bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* 主推位标题 56/60，促销位标题 40/44 */
+body.LI_home_page .LI_home_tile_headline {
+  margin: 0;
+  font-size: 56px;
+  line-height: 60px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+body.LI_home_page .LI_home_tile_promo .LI_home_tile_headline {
+  font-size: 40px;
+  line-height: 44px;
+}
+
+/* 品牌 Logo 标题 */
+body.LI_home_page .LI_home_tile_logo {
+  margin: 4px 0 -5px;
+}
+
+body.LI_home_page .LI_home_tile_logo img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: none;
+}
+
+/* 副标题：主推 28/35，促销 21/28 */
+body.LI_home_page .LI_home_tile_subhead {
+  margin: 6px 0 0;
+  font-size: 28px;
+  line-height: 35px;
+  font-weight: 400;
+  letter-spacing: 0.196px;
+}
+
+body.LI_home_page .LI_home_tile_promo .LI_home_tile_subhead {
+  margin-top: 3px;
+  font-size: 21px;
+  line-height: 28px;
+  letter-spacing: 0.231px;
+}
+
+body.LI_home_page .LI_home_tile_subhead_tight {
+  margin-top: 0;
+}
+
+body.LI_home_page .LI_home_tile_watch .LI_home_tile_subhead {
+  max-width: 280px;
+}
+
+body.LI_home_page .LI_home_tile_tradein .LI_home_tile_subhead {
+  max-width: 328px;
+  margin-top: 14px;
+}
+
+/* 按钮组 */
+body.LI_home_page .LI_home_tile_ctas {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  margin-top: 17px;
+}
+
+body.LI_home_page .LI_home_tile_promo .LI_home_tile_ctas {
+  gap: 14px;
   margin-top: 12px;
-  gap: 22px;
 }
 
-.LI_link_light {
+/* 按钮：主推 17px/44 高，促销 14px/36 高 */
+body.LI_home_page .LI_home_cta {
+  display: inline-block;
+  padding: 11px 21px;
+  border: 1px solid transparent;
+  border-radius: 980px;
+  font-size: 17px;
+  line-height: 20px;
+  color: #06c;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+body.LI_home_page .LI_home_cta_primary {
+  background: #0071e3;
+  color: #fff;
+}
+
+body.LI_home_page .LI_home_cta_primary:hover {
+  background: #0077ed;
+}
+
+body.LI_home_page .LI_home_cta_secondary {
+  border-color: #06c;
+  color: #06c;
+}
+
+body.LI_home_page .LI_home_cta_secondary:hover {
+  background: rgba(0, 102, 204, 0.08);
+}
+
+body.LI_home_page .LI_home_tile_promo .LI_home_cta {
+  padding: 8px 15px;
+  font-size: 14px;
+  line-height: 18px;
+}
+
+body.LI_home_page .LI_home_tile_dark .LI_home_cta_secondary {
+  border-color: #2997ff;
   color: #2997ff;
 }
 
-.LI_card_img {
-  width: 100%;
-  flex: 1 1 auto;
-  margin-top: 22px;
-  object-fit: cover;
-  object-position: center bottom;
-  min-height: 240px;
+body.LI_home_page .LI_home_tile_dark .LI_home_cta_secondary:hover {
+  background: rgba(41, 151, 255, 0.12);
 }
 
-.LI_card_img_contain {
-  object-fit: contain;
-  object-position: center bottom;
+/* 各磁贴的文案布局 */
+body.LI_home_page .LI_home_tile_ipad .LI_home_tile_content {
+  width: 340px;
+  margin-left: 365px;
+  justify-content: center;
 }
 
-/* 整图铺满型磁贴：图片作为背景，文案叠在其上 */
-.LI_card_full {
-  padding-top: 40px;
+body.LI_home_page .LI_home_tile_gift {
+  background: #5a122c;
 }
 
-.LI_card_bg {
+body.LI_home_page .LI_home_tile_gift .LI_home_tile_content {
+  justify-content: flex-end;
+  padding-bottom: 0;
+}
+
+body.LI_home_page .LI_home_tile_watch .LI_home_tile_content {
+  justify-content: space-between;
+}
+
+/* 图片层 */
+body.LI_home_page .LI_home_tile_media {
   position: absolute;
   inset: 0;
+  z-index: 1;
+  display: block;
+}
+
+body.LI_home_page .LI_home_tile_media img {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: auto;
+  height: 100%;
+  max-width: none;
+  transform: translateX(-50%);
+}
+
+/* 节日主推位：图片铺满并按 50% 30% 定位 */
+body.LI_home_page .LI_home_tile_gift .LI_home_tile_media img {
+  left: 0;
   width: 100%;
   height: 100%;
-  object-fit: contain;
-  object-position: center bottom;
-  z-index: 0;
+  object-fit: cover;
+  object-position: 50% 30%;
+  transform: none;
 }
 
-.LI_card_full > .LI_card_title,
-.LI_card_full > .LI_card_sub,
-.LI_card_full > .LI_links {
-  position: relative;
-  z-index: 1;
+/* 脚注与页脚 */
+body.LI_home_page .LI_home_note_band {
+  margin-top: 12px;
+  padding: 17px 0 0;
+  background: #f5f5f7;
 }
 
-/* 脚注 */
-.LI_home_note {
-  max-width: 980px;
-  margin: 26px auto 40px;
-  padding: 0 24px;
+body.LI_home_page .LI_home_note {
+  width: 100%;
+  max-width: 1024px;
+  margin: 0 auto;
+  padding: 0 22px;
   font-size: 12px;
   line-height: 1.6;
-  color: var(--LI_sub);
+  color: rgba(0, 0, 0, 0.56);
+}
+
+body.LI_home_page .LI_footer {
+  margin-top: 0;
+  padding: 17px 0 30px;
+}
+
+body.LI_home_page .LI_footer .LI_container {
+  width: 100%;
+  max-width: 1024px;
+  padding: 0 22px;
+}
+
+body.LI_home_page .LI_footer_cols {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-rows: repeat(2, min-content);
+  gap: 22px 0;
+  padding-bottom: 20px;
+}
+
+body.LI_home_page .LI_footer_col:nth-child(1) {
+  grid-column: 1;
+  grid-row: 1 / 3;
+}
+
+body.LI_home_page .LI_footer_col:nth-child(2) {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+body.LI_home_page .LI_footer_col:nth-child(3) {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+body.LI_home_page .LI_footer_col:nth-child(4) {
+  grid-column: 3;
+  grid-row: 1 / 3;
+}
+
+body.LI_home_page .LI_footer_col:nth-child(5) {
+  grid-column: 4;
+  grid-row: 1;
+}
+
+body.LI_home_page .LI_footer_col:nth-child(6) {
+  grid-column: 4;
+  grid-row: 2;
+}
+
+body.LI_home_page .LI_footer_col:nth-child(7) {
+  grid-column: 5;
+  grid-row: 1;
+}
+
+body.LI_home_page .LI_footer_col:nth-child(8) {
+  grid-column: 5;
+  grid-row: 2;
+}
+
+/* -------------------- 1024 及以下视口（对应官网 mediumtall 资源） -------------------- */
+@media (max-width: 1068px) {
+  body.LI_home_page .LI_home_tile_hero {
+    height: 650px;
+    padding: 61px 0 69px;
+  }
+
+  body.LI_home_page .LI_home_tile_promo {
+    height: 490px;
+    padding: 44px 0 48px;
+  }
+
+  body.LI_home_page .LI_home_tile_headline {
+    font-size: 48px;
+    line-height: 52px;
+  }
+
+  body.LI_home_page .LI_home_tile_promo .LI_home_tile_headline {
+    font-size: 32px;
+    line-height: 36px;
+    letter-spacing: 0.064px;
+  }
+
+  body.LI_home_page .LI_home_tile_subhead {
+    margin-top: 4px;
+    font-size: 24px;
+    line-height: 31px;
+    letter-spacing: 0.216px;
+  }
+
+  body.LI_home_page .LI_home_tile_promo .LI_home_tile_subhead {
+    margin-top: 4px;
+    font-size: 19px;
+    line-height: 26px;
+    letter-spacing: 0.228px;
+  }
+
+  body.LI_home_page .LI_home_tile_subhead_tight {
+    margin-top: 0;
+  }
+
+  body.LI_home_page .LI_home_tile_tradein .LI_home_tile_subhead {
+    max-width: 297px;
+    margin-top: 14px;
+  }
+
+  body.LI_home_page .LI_home_tile_watch .LI_home_tile_subhead {
+    max-width: 254px;
+  }
+
+  body.LI_home_page .LI_home_tile_ctas {
+    margin-top: 16px;
+  }
+
+  body.LI_home_page .LI_home_tile_ipad .LI_home_tile_content {
+    width: 340px;
+    margin-left: 343px;
+  }
+}
+
+/* 窄屏兜底：保持标题与按钮可用 */
+@media (max-width: 900px) {
+  body.LI_home_page .LI_home_promos {
+    grid-template-columns: 1fr;
+  }
+
+  body.LI_home_page .LI_home_tile_headline {
+    font-size: 36px;
+    line-height: 40px;
+  }
+
+  body.LI_home_page .LI_home_tile_subhead {
+    font-size: 20px;
+    line-height: 26px;
+  }
+
+  body.LI_home_page .LI_home_tile_ipad .LI_home_tile_content {
+    width: auto;
+    margin-left: 0;
+    justify-content: center;
+  }
 }
 
 /* -------------------- 页面导航（网站地图页复用） -------------------- */
@@ -226,29 +479,4 @@
   border-radius: 12px;
   font-size: 13px;
   color: var(--LI_sub);
-}
-
-@media (max-width: 900px) {
-  .LI_grid {
-    grid-template-columns: 1fr;
-  }
-
-  .LI_card {
-    min-height: 500px;
-  }
-}
-
-@media (max-width: 620px) {
-  .LI_ribbon_collage {
-    height: 140px;
-  }
-
-  .LI_ribbon_cell {
-    width: 30%;
-  }
-
-  .LI_card {
-    min-height: 440px;
-    padding: 34px 20px 0;
-  }
 }

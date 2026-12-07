@@ -10,3 +10,4 @@ Thumbs.db
 .idea/
 dist/
 .trae-html-share-packages/
+.trae/
