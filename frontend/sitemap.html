@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<!-- 姓名：李佳明 | 学号：24001010216 | 时间：2026-12-03 | 大模型：豆包 -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="李佳明 | 24001010216" />
+  <meta name="description" content="网站地图 - Apple (中国大陆)" />
+  <title>网站地图 - Apple (中国大陆)</title>
+  <link rel="stylesheet" href="css/LI_common.css" />
+  <link rel="stylesheet" href="css/LI_home.css" />
+  <link rel="stylesheet" href="css/LI_page.css" />
+</head>
+<body>
+  <div id="LI_header"></div>
+
+  <main>
+    <section class="LI_page_head">
+      <div class="LI_container">
+        <p class="LI_page_kicker">Apple</p>
+        <h1 class="LI_page_title">网站地图</h1>
+        <p class="LI_page_desc">本站全部页面入口，按前台与后台分组。</p>
+      </div>
+    </section>
+
+    <section class="LI_section">
+      <div class="LI_container">
+        <div class="LI_section_head">
+          <div>
+            <h2 class="LI_section_title">前台页面</h2>
+            <p class="LI_section_desc">对应 apple.com.cn 的首页、商店、支持、零售店与换购等页面</p>
+          </div>
+        </div>
+        <div class="LI_sitemap" id="LI_sitemap"></div>
+
+        <div class="LI_section_head" style="margin-top:40px;">
+          <div>
+            <h2 class="LI_section_title">管理后台</h2>
+            <p class="LI_section_desc">独立登录，需管理员账号</p>
+          </div>
+        </div>
+        <div class="LI_sitemap" id="LI_sitemap_admin"></div>
+
+        <div class="LI_course_info">
+          <span>姓名：李佳明</span>
+          <span>学号：24001010216</span>
+          <span>项目名称：Apple 官网（模仿）</span>
+          <span>项目类别：模仿</span>
+          <span>GitHub：<a href="https://github.com/Lijiaming-ark/24001010216ljm/tree/apple-web">24001010216ljm</a></span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="LI_footer"></div>
+
+  <script src="js/LI_api.js"></script>
+  <script src="js/LI_common.js"></script>
+  <script>
+    /* 姓名：李佳明 | 学号：24001010216 | 时间：2026-12-03 | 大模型：豆包 */
+    (function () {
+      'use strict';
+
+      var LI_FRONT_PAGES = [
+        { name: '首页', href: 'index.html', desc: '一级页面' },
+        { name: '商店', href: 'store.html', desc: '二级页面' },
+        { name: '产品详情', href: 'detail.html?id=1', desc: '三级页面 · URL 传参' },
+        { name: '登录 Apple 账户', href: 'login.html', desc: '账户' },
+        { name: '创建你的 Apple 账户', href: 'register.html', desc: '账户' },
+        { name: 'Apple 账户', href: 'account.html', desc: '个人设置' },
+        { name: 'Newsroom', href: 'news.html', desc: '列表页' },
+        { name: '新闻详情', href: 'news-detail.html?id=1', desc: '详情页' },
+        { name: 'Apple 支持', href: 'support.html', desc: '服务' },
+        { name: 'Apple Store 零售店', href: 'stores.html', desc: '门店' },
+        { name: 'Apple Trade In 换购计划', href: 'trade-in.html', desc: '服务工具' }
+      ];
+
+      var LI_ADMIN_PAGES = [
+        { name: '后台登录', href: 'admin/login.html', desc: '需管理员账号' },
+        { name: '后台仪表盘', href: 'admin/index.html', desc: '管理后台' },
+        { name: '商品管理', href: 'admin/products.html', desc: '管理后台' },
+        { name: '订单管理', href: 'admin/orders.html', desc: '管理后台' },
+        { name: '用户管理', href: 'admin/users.html', desc: '管理后台' },
+        { name: '评论管理', href: 'admin/comments.html', desc: '管理后台' }
+      ];
+
+      function LI_render(id, list) {
+        var LI_box = document.getElementById(id);
+        if (!LI_box) return;
+        LI_box.innerHTML = list.map(function (page) {
+          return '<a class="LI_sitemap_item" href="' + page.href + '">' + page.name +
+            '<span>' + page.desc + '</span></a>';
+        }).join('');
+      }
+
+      document.addEventListener('DOMContentLoaded', function () {
+        LI_render('LI_sitemap', LI_FRONT_PAGES);
+        LI_render('LI_sitemap_admin', LI_ADMIN_PAGES);
+      });
+    })();
+  </script>
+</body>
+</html>

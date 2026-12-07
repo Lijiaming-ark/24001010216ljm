@@ -247,3 +247,64 @@ INSERT INTO LI_store (id, name, city, address, phone, hours, image, created_at) 
 (9, 'Apple 武汉楚河汉街', '武汉', '湖北省武汉市武昌区水果湖街东湖路 138 号', '027-8712-8800', '10:00 - 22:00', 'images/LI_store.png', '2026-09-01 09:00:00'),
 (10, 'Apple 重庆解放碑', '重庆', '重庆市渝中区民权路 28 号', '023-6388-7700', '10:00 - 22:00', 'images/LI_store.png', '2026-09-01 09:00:00');
 ```
+
+---
+
+## 2026-12-03 商品与新闻文案对齐 apple.com.cn 现有产品线（按执行顺序）
+
+> 说明：仅执行 UPDATE / INSERT，不涉及表结构变更；执行后商品与新闻文案与官网当前产品线保持一致。
+
+```sql
+-- 1. 商品名称、副标题、价格、描述与规格对齐官网现有产品线
+UPDATE LI_product SET name = 'iPhone 18 Pro', subtitle = 'Pro 再超前', price = 9999.00,
+  description = 'iPhone 实力巅峰，性能与摄像头表现满级，电池续航大进化。',
+  specs = '{"芯片":"A20 Pro","配色":"勃艮第酒红色 / 冰川蓝色 / 银色 / 黑色","存储":"256GB / 512GB / 1TB","分期":"RMB 417/月 (24 期)"}'
+WHERE id = 1;
+
+UPDATE LI_product SET name = 'iPhone 17', subtitle = '好本领，好耐用，好感度拉满。', price = 6799.00,
+  description = '好本领，好耐用，好感度拉满。',
+  specs = '{"配色":"薰衣草紫色 / 鼠尾草绿色 / 青雾蓝色 / 白色 / 黑色","存储":"256GB / 512GB","分期":"RMB 284/月 (24 期)"}'
+WHERE id = 2;
+
+UPDATE LI_product SET name = 'iPhone Air', subtitle = '超轻超薄，Pro 级性能表现。', price = 8799.00,
+  description = '超轻超薄，Pro 级性能表现。',
+  specs = '{"配色":"天蓝色 / 浅金色 / 云白色 / 深空黑色","存储":"256GB / 512GB / 1TB","分期":"RMB 367/月 (24 期)"}'
+WHERE id = 3;
+
+UPDATE LI_product SET name = 'MacBook Air 13 英寸', subtitle = '强势动力现来自 M5', price = 7999.00,
+  description = '强势动力现来自 M5。',
+  specs = '{"芯片":"Apple M5","屏幕":"13.6 英寸 Liquid 视网膜显示屏","续航":"最长 18 小时","重量":"1.24 千克"}'
+WHERE id = 5;
+
+UPDATE LI_product SET name = 'Apple Watch Series 12', subtitle = '拥有 Apple Watch 迄今最先进的心率感测技术', price = 3299.00,
+  description = '拥有 Apple Watch 迄今最先进的心率感测技术。',
+  specs = '{"心率感测":"全新光学心率传感器","健康":"心率通知 / 心电图 app / 睡眠跟踪","防水":"50 米防水"}'
+WHERE id = 9;
+
+-- 2. 新增官网首页主推的 iPhone Duo
+INSERT INTO LI_product
+  (category_id, name, subtitle, price, original_price, image, gallery, description, specs, tags, stock, rating, sales, is_featured, status)
+VALUES
+  (1, 'iPhone Duo', 'Hello，hello。', 15999.00, 15999.00, 'images/LI_hero_iphone.jpg',
+   '["images/LI_hero_iphone.jpg"]',
+   '显示屏尺寸最大的 iPhone，可折叠、灵活摆、超坚固。',
+   '{"配色":"星光白色 / 夜空色","形态":"可折叠","分期":"RMB 667/月 (24 期)"}',
+   '新品,iPhone', 20, 4.9, 0, 1, 1);
+
+-- 3. 新闻标题对齐现有产品线
+UPDATE LI_news SET title = 'Apple 发布 iPhone 18 Pro：实力巅峰，摄像头表现满级' WHERE id = 1;
+UPDATE LI_news SET title = 'Apple Watch Series 12 搭载迄今最先进的心率感测技术' WHERE id = 3;
+```
+
+---
+
+## 2026-12-07 13:50:00 补齐分类测试数据
+
+```sql
+USE LI_apple_web;
+
+-- 分类表补齐至 8 条有业务意义的数据；重复执行不会产生重复记录
+INSERT INTO LI_category (id, name, slug, image, sort_order)
+VALUES (8, 'Music', 'music', 'images/LI_airpods_max.png', 8)
+ON DUPLICATE KEY UPDATE name = VALUES(name), image = VALUES(image), sort_order = VALUES(sort_order);
+```

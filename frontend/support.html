@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<!-- 姓名：李佳明 | 学号：24001010216 | 时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash -->
+<!-- 姓名：李佳明 | 学号：24001010216 | 时间：2026-12-03 | 大模型：豆包 -->
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="author" content="李佳明 | 24001010216" />
-  <meta name="description" content="Apple 官网模仿 —— 技术支持页，含常见问题手风琴与搜索过滤" />
-  <title>技术支持 · Apple 官网（模仿）· 李佳明 24001010216</title>
+  <meta name="description" content="需要帮助？了解如何设置和使用你的 Apple 产品。" />
+  <title>Apple 支持 - Apple (中国大陆)</title>
   <link rel="stylesheet" href="css/LI_common.css" />
   <link rel="stylesheet" href="css/LI_news.css" />
   <link rel="stylesheet" href="css/LI_page.css" />
@@ -18,8 +18,8 @@
     <section class="LI_page_head">
       <div class="LI_container">
         <p class="LI_page_kicker">Support</p>
-        <h1 class="LI_page_title">技术支持</h1>
-        <p class="LI_page_desc">查找使用指南、常见问题解答，或预约一对一技术支持</p>
+        <h1 class="LI_page_title">Apple 支持</h1>
+        <p class="LI_page_desc">需要帮助？了解如何设置和使用你的 Apple 产品。</p>
       </div>
     </section>
 
@@ -48,7 +48,34 @@
           </a>
         </div>
 
-        <h2 style="text-align:center;font-size:22px;margin-bottom:8px;">常见问题</h2>
+        <section class="LI_ai_assistant" aria-labelledby="LI_ai_title">
+          <div class="LI_ai_head">
+            <div>
+              <p class="LI_page_kicker">AI Support</p>
+              <h2 id="LI_ai_title">AI 支持助手</h2>
+              <p>结合本站真实商品数据，为你解答选购、订单、退换货与以旧换新问题。</p>
+            </div>
+            <span class="LI_ai_badge">大模型驱动</span>
+          </div>
+          <div class="LI_ai_messages" id="LI_ai_messages" aria-live="polite">
+            <div class="LI_ai_message LI_is_assistant">
+              <div class="LI_ai_bubble">你好，我是本站的 AI 支持助手。你可以问我“如何选择 MacBook”或“退货流程是什么”。</div>
+            </div>
+          </div>
+          <div class="LI_ai_quick" aria-label="快捷提问">
+            <button type="button" data-ai-question="帮我对比 iPhone 和 iPhone Pro 的选购建议">iPhone 选购</button>
+            <button type="button" data-ai-question="如何查询订单和申请退货？">订单与退货</button>
+            <button type="button" data-ai-question="以旧换新的估价依据是什么？">以旧换新</button>
+          </div>
+          <form class="LI_ai_form" id="LI_ai_form">
+            <label class="LI_ai_sr_only" for="LI_ai_input">输入支持问题</label>
+            <textarea id="LI_ai_input" rows="2" maxlength="500" placeholder="请输入你的问题，Enter 发送，Shift + Enter 换行" required></textarea>
+            <button class="LI_btn LI_btn_primary" id="LI_ai_send" type="submit">发送</button>
+          </form>
+          <p class="LI_ai_note">AI 回答由已配置的大模型生成，仅供参考；本站为课程模仿项目，并非 Apple 官方客服。</p>
+        </section>
+
+        <h2 class="LI_faq_title">常见问题</h2>
         <div class="LI_faq_search">
           <svg class="LI_icon"><use href="images/LI_icons.svg#LI_icon_search"></use></svg>
           <input class="LI_input" id="LI_faq_keyword" type="search" placeholder="搜索常见问题，例如：保修、退货" autocomplete="off" />

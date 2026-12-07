@@ -424,3 +424,188 @@
   color: var(--LI_sub);
   margin-bottom: 16px;
 }
+
+/* ------------------------------ AI 支持助手 ------------------------------ */
+.LI_ai_assistant {
+  max-width: 780px;
+  margin: 0 auto 42px;
+  padding: 26px;
+  border: 1px solid rgba(0, 113, 227, 0.14);
+  border-radius: 22px;
+  background: linear-gradient(145deg, #f5f9ff 0%, #fff 58%);
+  box-shadow: var(--LI_shadow_sm);
+}
+
+.LI_ai_head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.LI_ai_head .LI_page_kicker {
+  margin-bottom: 5px;
+  text-align: left;
+}
+
+.LI_ai_head h2 {
+  font-size: 24px;
+  letter-spacing: -0.02em;
+}
+
+.LI_ai_head p:not(.LI_page_kicker) {
+  margin-top: 7px;
+  color: var(--LI_sub);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.LI_ai_badge {
+  flex: none;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(0, 113, 227, 0.1);
+  color: var(--LI_blue_btn);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.LI_ai_messages {
+  height: 300px;
+  margin-top: 20px;
+  padding: 18px;
+  overflow-y: auto;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.88);
+  scroll-behavior: smooth;
+}
+
+.LI_ai_message {
+  display: flex;
+  margin-bottom: 12px;
+  animation: LI_rise 0.3s ease both;
+}
+
+.LI_ai_message.LI_is_user {
+  justify-content: flex-end;
+}
+
+.LI_ai_bubble {
+  max-width: 82%;
+  padding: 11px 14px;
+  border-radius: 16px 16px 16px 4px;
+  background: var(--LI_bg_alt);
+  color: var(--LI_text);
+  font-size: 13.5px;
+  line-height: 1.75;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.LI_is_user .LI_ai_bubble {
+  border-radius: 16px 16px 4px 16px;
+  background: var(--LI_blue_btn);
+  color: #fff;
+}
+
+.LI_is_error .LI_ai_bubble {
+  background: #fff1f0;
+  color: #b3261e;
+}
+
+.LI_ai_typing {
+  animation: LI_ai_pulse 1s ease-in-out infinite;
+}
+
+.LI_ai_quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.LI_ai_quick button {
+  padding: 6px 12px;
+  border: 1px solid var(--LI_border);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--LI_blue_btn);
+  font-family: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.LI_ai_quick button:hover {
+  border-color: var(--LI_blue_btn);
+  background: rgba(0, 113, 227, 0.06);
+}
+
+.LI_ai_form {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.LI_ai_form textarea {
+  flex: 1;
+  min-height: 48px;
+  max-height: 130px;
+  padding: 12px 14px;
+  resize: vertical;
+  border: 1px solid var(--LI_border);
+  border-radius: 14px;
+  outline: none;
+  font: inherit;
+  font-size: 13.5px;
+  line-height: 1.6;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.LI_ai_form textarea:focus {
+  border-color: var(--LI_blue_btn);
+  box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.12);
+}
+
+.LI_ai_form .LI_btn {
+  flex: none;
+  min-width: 74px;
+  margin: 0;
+}
+
+.LI_ai_form button:disabled,
+.LI_ai_quick button:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+.LI_ai_note {
+  margin-top: 10px;
+  color: var(--LI_sub);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.LI_ai_sr_only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.LI_faq_title {
+  margin-bottom: 8px;
+  text-align: center;
+  font-size: 22px;
+}
+
+@keyframes LI_ai_pulse {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 1; }
+}

@@ -1,5 +1,5 @@
 /**
- * 姓名：李佳明 | 学号：24001010216 | 时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash
+ * 姓名：李佳明 | 学号：24001010216 | 时间：2026-12-03 | 大模型：豆包
  * 产品详情页脚本：按 URL id 加载产品、选项卡、数量选择、收藏、评价、下单
  */
 (function () {
@@ -79,7 +79,7 @@
     var LI_p = LI_product;
     var LI_UI = window.LI_UI;
 
-    document.title = LI_p.name + ' · Apple 官网（模仿）· 李佳明 24001010216';
+    document.title = LI_p.name + ' - Apple (中国大陆)';
     document.getElementById('LI_crumb_name').textContent = LI_p.name;
     var LI_localTitle = document.getElementById('LI_localnav_title');
     if (LI_localTitle) LI_localTitle.textContent = LI_p.name;

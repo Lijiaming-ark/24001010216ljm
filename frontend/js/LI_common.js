@@ -1,5 +1,5 @@
 /**
- * 姓名：李佳明 | 学号：24001010216 | 时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash
+ * 姓名：李佳明 | 学号：24001010216 | 时间：2026-12-03 | 大模型：豆包
  * 公共脚本：全局导航、页脚、搜索浮层、滚动效果、提示与工具函数
  */
 (function () {
@@ -45,16 +45,17 @@
 
   // 对齐 Apple 官网顶部导航的分类顺序（Apple 标志单独渲染在左侧）
   var LI_NAV_MENU = [
-    { text: '商店', href: 'store.html', panel: { title: '选购', links: [['商店首页', 'store.html'], ['全部产品', 'store.html'], ['以旧换新', 'trade-in.html'], ['订单状态', 'account.html#orders']] } },
-    { text: 'Mac', href: 'store.html?categorySlug=mac', panel: { title: '探索 Mac', links: [['选购全部 Mac', 'store.html?categorySlug=mac'], ['MacBook Air', 'store.html?categorySlug=mac'], ['MacBook Pro', 'store.html?categorySlug=mac'], ['iMac', 'store.html?categorySlug=mac'], ['配件', 'store.html?categorySlug=accessories']] } },
-    { text: 'iPad', href: 'store.html?categorySlug=ipad', panel: { title: '探索 iPad', links: [['选购全部 iPad', 'store.html?categorySlug=ipad'], ['iPad Pro', 'store.html?categorySlug=ipad'], ['iPad Air', 'store.html?categorySlug=ipad'], ['Apple Pencil', 'store.html?categorySlug=accessories']] } },
-    { text: 'iPhone', href: 'store.html?categorySlug=iphone', panel: { title: '探索 iPhone', links: [['选购全部 iPhone', 'store.html?categorySlug=iphone'], ['iPhone 17 Pro', 'store.html?categorySlug=iphone'], ['iPhone Air', 'store.html?categorySlug=iphone'], ['配件', 'store.html?categorySlug=accessories']] } },
-    { text: 'Watch', href: 'store.html?categorySlug=watch', panel: { title: '探索 Watch', links: [['选购全部 Apple Watch', 'store.html?categorySlug=watch'], ['Apple Watch Ultra 3', 'store.html?categorySlug=watch'], ['Apple Watch Series 11', 'store.html?categorySlug=watch'], ['表带', 'store.html?categorySlug=accessories']] } },
-    { text: 'AirPods', href: 'store.html?categorySlug=airpods', panel: { title: '探索 AirPods', links: [['选购全部 AirPods', 'store.html?categorySlug=airpods'], ['AirPods Pro 3', 'store.html?categorySlug=airpods'], ['AirPods Max', 'store.html?categorySlug=airpods']] } },
-    { text: '家居', href: 'store.html?categorySlug=accessories', panel: { title: '家居', links: [['HomePod', 'store.html?categorySlug=accessories'], ['配件', 'store.html?categorySlug=accessories'], ['零售店', 'stores.html']] } },
-    { text: '娱乐', href: 'news.html', panel: { title: '娱乐', links: [['新闻室', 'news.html'], ['Apple Store 活动', 'stores.html'], ['以旧换新', 'trade-in.html']] } },
-    { text: '配件', href: 'store.html?categorySlug=accessories', panel: { title: '配件', links: [['选购全部配件', 'store.html?categorySlug=accessories'], ['MagSafe 充电', 'store.html?categorySlug=accessories'], ['保护壳', 'store.html?categorySlug=accessories']] } },
-    { text: '技术支持', href: 'support.html', panel: { title: '支持', links: [['技术支持', 'support.html'], ['零售店', 'stores.html'], ['保修与维修', 'support.html']] } }
+    { text: '商店', href: 'store.html', panel: { title: '商店', links: [['商店首页', 'store.html'], ['选购全部产品', 'store.html'], ['Apple Trade In 换购计划', 'trade-in.html'], ['订单状态', 'account.html#orders'], ['购物帮助', 'support.html']] } },
+    { text: 'Mac', href: 'store.html?categorySlug=mac', panel: { title: '探索 Mac', links: [['探索全部 Mac', 'store.html?categorySlug=mac'], ['MacBook Neo', 'store.html?categorySlug=mac'], ['MacBook Air', 'store.html?categorySlug=mac'], ['MacBook Pro', 'store.html?categorySlug=mac'], ['iMac', 'store.html?categorySlug=mac'], ['选购 Mac', 'store.html?categorySlug=mac']] } },
+    { text: 'iPad', href: 'store.html?categorySlug=ipad', panel: { title: '探索 iPad', links: [['探索全部 iPad', 'store.html?categorySlug=ipad'], ['iPad Pro', 'store.html?categorySlug=ipad'], ['iPad Air', 'store.html?categorySlug=ipad'], ['iPad', 'store.html?categorySlug=ipad'], ['iPad mini', 'store.html?categorySlug=ipad'], ['选购 iPad', 'store.html?categorySlug=ipad']] } },
+    { text: 'iPhone', href: 'store.html?categorySlug=iphone', panel: { title: '探索 iPhone', links: [['探索全部 iPhone', 'store.html?categorySlug=iphone'], ['iPhone Duo', 'store.html?categorySlug=iphone'], ['iPhone 18 Pro', 'store.html?categorySlug=iphone'], ['iPhone Air', 'store.html?categorySlug=iphone'], ['iPhone 17', 'store.html?categorySlug=iphone'], ['选购 iPhone', 'store.html?categorySlug=iphone']] } },
+    { text: 'Watch', href: 'store.html?categorySlug=watch', panel: { title: '探索 Watch', links: [['探索全部 Apple Watch', 'store.html?categorySlug=watch'], ['Apple Watch Series 12', 'store.html?categorySlug=watch'], ['Apple Watch Ultra 3', 'store.html?categorySlug=watch'], ['表带', 'store.html?categorySlug=accessories'], ['选购 Apple Watch', 'store.html?categorySlug=watch']] } },
+    { text: 'Vision', href: 'store.html?categorySlug=vision', panel: { title: '探索 Vision', links: [['探索 Apple Vision Pro', 'store.html?categorySlug=vision'], ['选购 Apple Vision Pro', 'store.html?categorySlug=vision']] } },
+    { text: 'AirPods', href: 'store.html?categorySlug=airpods', panel: { title: '探索 AirPods', links: [['探索全部 AirPods', 'store.html?categorySlug=airpods'], ['AirPods Pro 3', 'store.html?categorySlug=airpods'], ['AirPods Max', 'store.html?categorySlug=airpods'], ['选购 AirPods', 'store.html?categorySlug=airpods']] } },
+    { text: '家居', href: 'store.html?categorySlug=accessories', panel: { title: '家居', links: [['HomePod', 'store.html?categorySlug=accessories'], ['配件', 'store.html?categorySlug=accessories'], ['Apple Store 零售店', 'stores.html']] } },
+    { text: '娱乐', href: 'news.html', panel: { title: '娱乐', links: [['Newsroom', 'news.html'], ['Apple Store 活动', 'stores.html'], ['Apple Trade In 换购计划', 'trade-in.html']] } },
+    { text: '配件', href: 'store.html?categorySlug=accessories', panel: { title: '配件', links: [['选购全部配件', 'store.html?categorySlug=accessories'], ['MagSafe 充电器', 'store.html?categorySlug=accessories'], ['保护壳', 'store.html?categorySlug=accessories']] } },
+    { text: '技术支持', href: 'support.html', panel: { title: '支持', links: [['Apple 支持', 'support.html'], ['保修与维修', 'support.html'], ['Apple Store 零售店', 'stores.html'], ['联系我们', 'support.html']] } }
   ];
 
   function LI_renderHeader() {
@@ -74,9 +75,8 @@
       '    <a class="LI_nav_brand" href="index.html" aria-label="Apple 首页">' + LI_icon('logo') + '</a>',
       '    <ul class="LI_nav_links">' + LI_links + '</ul>',
       '    <div class="LI_nav_icons">',
-      '      <button class="LI_nav_icon_btn" id="LI_search_open" aria-label="搜索">' + LI_icon('search') + '</button>',
-      '      <a class="LI_nav_icon_btn" href="account.html" aria-label="我的账户">' + LI_icon('bag') + '</a>',
-      '      <a class="LI_nav_icon_btn" href="' + (LI_user ? 'account.html' : 'login.html') + '" aria-label="账户">' + LI_icon('user') + '</a>',
+      '      <button class="LI_nav_icon_btn" id="LI_search_open" aria-label="搜索 apple.com.cn">' + LI_icon('search') + '</button>',
+      '      <a class="LI_nav_icon_btn" href="' + (LI_user ? 'account.html#orders' : 'login.html') + '" aria-label="购物袋">' + LI_icon('bag') + '</a>',
       '    </div>',
       '  </div>',
       '  <div class="LI_flyout" id="LI_flyout"><div class="LI_flyout_inner" id="LI_flyout_inner"></div></div>',
@@ -116,17 +116,17 @@
     var LI_overlay = document.createElement('div');
     LI_overlay.id = 'LI_search_overlay';
     LI_overlay.className = 'LI_search_overlay';
-    var LI_hots = ['iPhone 17 Pro', 'MacBook Pro', 'iPad', 'Apple Watch', 'AirPods Pro'].map(function (word) {
+    var LI_hots = ['iPhone Duo', 'iPhone 18 Pro', 'MacBook Neo', 'Apple Watch Series 12', 'AirPods Pro 3'].map(function (word) {
       return '<a href="store.html?keyword=' + encodeURIComponent(word) + '">' + word + '</a>';
     }).join('');
     LI_overlay.innerHTML = [
       '<div class="LI_search_panel">',
       '  <div class="LI_search_row">',
       '    ' + LI_icon('search'),
-      '    <input class="LI_search_input" id="LI_search_input" type="text" placeholder="搜索产品，按 Enter 开始" />',
+      '    <input class="LI_search_input" id="LI_search_input" type="text" placeholder="搜索 apple.com.cn" />',
       '    <button class="LI_nav_icon_btn" id="LI_search_close" aria-label="关闭">' + LI_icon('close') + '</button>',
       '  </div>',
-      '  <div class="LI_search_hint">热门搜索</div>',
+      '  <div class="LI_search_hint">快速链接</div>',
       '  <div class="LI_search_hot">' + LI_hots + '</div>',
       '</div>'
     ].join('');
@@ -204,7 +204,10 @@
         ['Watch', 'store.html?categorySlug=watch'],
         ['Vision', 'store.html?categorySlug=vision'],
         ['AirPods', 'store.html?categorySlug=airpods'],
-        ['配件', 'store.html?categorySlug=accessories']
+        ['家居', 'store.html?categorySlug=accessories'],
+        ['娱乐', 'news.html'],
+        ['配件', 'store.html?categorySlug=accessories'],
+        ['礼品卡', 'store.html']
       ]
     },
     {
@@ -212,19 +215,17 @@
       links: [
         ['管理你的 Apple 账户', 'account.html'],
         ['Apple Store 账户', 'login.html'],
-        ['我的订单', 'account.html#orders'],
-        ['我的收藏', 'account.html#favorites'],
-        ['登录', 'login.html'],
-        ['注册', 'register.html']
+        ['iCloud.com', 'account.html']
       ]
     },
     {
       title: '娱乐',
       links: [
-        ['新闻室', 'news.html'],
-        ['Apple Store 活动', 'stores.html'],
-        ['以旧换新', 'trade-in.html'],
-        ['技术支持', 'support.html']
+        ['Apple One', 'news.html'],
+        ['Apple TV+', 'news.html'],
+        ['Apple Music', 'news.html'],
+        ['Apple Arcade', 'news.html'],
+        ['Apple Podcasts', 'news.html']
       ]
     },
     {
@@ -232,17 +233,46 @@
       links: [
         ['查找零售店', 'stores.html'],
         ['Genius Bar 技术支持', 'support.html'],
-        ['以旧换新', 'trade-in.html'],
-        ['购物帮助', 'support.html'],
-        ['订单状态', 'account.html#orders']
+        ['Today at Apple', 'stores.html'],
+        ['Apple Store App', 'stores.html'],
+        ['认证翻新', 'store.html'],
+        ['教育优惠', 'news.html'],
+        ['订单状态', 'account.html#orders'],
+        ['购物帮助', 'support.html']
       ]
     },
     {
-      title: '关于本站',
+      title: '商务',
       links: [
-        ['页面导航', 'index.html#sitemap'],
-        ['管理后台', 'admin/login.html'],
-        ['GitHub 仓库', 'https://github.com/Lijiaming-ark/24001010216ljm/tree/apple-web']
+        ['Apple 与商务', 'store.html'],
+        ['为企业选购', 'store.html']
+      ]
+    },
+    {
+      title: '教育',
+      links: [
+        ['Apple 与教育', 'store.html'],
+        ['高校师生选购', 'store.html']
+      ]
+    },
+    {
+      title: 'Apple 价值观',
+      links: [
+        ['辅助功能', 'news.html'],
+        ['环境责任', 'news.html'],
+        ['隐私', 'support.html'],
+        ['供应链创新', 'news.html']
+      ]
+    },
+    {
+      title: '关于 Apple',
+      links: [
+        ['Newsroom', 'news.html'],
+        ['Apple 管理层', 'news.html'],
+        ['工作机会', 'news.html'],
+        ['投资者', 'news.html'],
+        ['道德与合规', 'news.html'],
+        ['联系 Apple', 'support.html']
       ]
     }
   ];
@@ -261,9 +291,17 @@
       '<footer class="LI_footer">',
       '  <div class="LI_container">',
       '    <div class="LI_footer_cols">' + LI_cols + '</div>',
-      '    <div class="LI_footer_bottom">',
-      '      <span>本站为「高级网页设计 I」课程作业，模仿 Apple 官网实现，与 Apple Inc. 无关联。</span>',
-      '      <span>姓名：李佳明 · 学号：24001010216 · 项目类别：模仿</span>',
+      '    <p class="LI_footer_more">更多选购方式：<a href="stores.html">查找你附近的 Apple Store 零售店</a>及更多门店，或者致电 400-666-8800。</p>',
+      '    <div class="LI_footer_legal">',
+      '      <span>Copyright © 2026 Apple Inc. 保留所有权利。</span>',
+      '      <span class="LI_footer_legal_links">',
+      '        <a href="support.html">隐私政策</a>',
+      '        <a href="support.html">使用条款</a>',
+      '        <a href="support.html">销售政策</a>',
+      '        <a href="support.html">法律信息</a>',
+      '        <a href="sitemap.html">网站地图</a>',
+      '      </span>',
+      '      <span>中国大陆</span>',
       '    </div>',
       '  </div>',
       '</footer>'

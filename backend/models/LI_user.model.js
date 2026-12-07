@@ -21,8 +21,8 @@ async function LI_findById(id) {
 async function LI_createUser(data) {
   const [LI_result] = await LI_pool.query(
     `INSERT INTO LI_user (username, password, nickname, phone, email, avatar, role)
-     VALUES (?, ?, ?, ?, ?, ?, 'user')`,
-    [data.username, data.password, data.nickname, data.phone, data.email, data.avatar || 'images/LI_avatar.png']
+     VALUES (?, ?, ?, ?, ?, ?, ?)`,
+    [data.username, data.password, data.nickname, data.phone, data.email, data.avatar || 'images/LI_avatar.png', data.role === 'admin' ? 'admin' : 'user']
   );
   return LI_result.insertId;
 }

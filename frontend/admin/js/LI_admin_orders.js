@@ -84,6 +84,95 @@
     });
   }
 
+  function LI_openCreate() {
+    Promise.all([
+      LI_API.get('/admin/users?page=1&pageSize=50'),
+      LI_API.get('/admin/products?page=1&pageSize=50&status=1')
+    ]).then(function (LI_results) {
+      var LI_users = LI_results[0].list || [];
+      var LI_products = LI_results[1].list || [];
+      if (!LI_users.length || !LI_products.length) {
+        LI_A.toast('请先准备用户和上架商品');
+        return;
+      }
+      var LI_userOptions = LI_users.map(function (user) {
+        return '<option value="' + user.id + '">' + LI_A.escape(user.nickname + '（' + user.username + '）') + '</option>';
+      }).join('');
+      var LI_productOptions = LI_products.map(function (product) {
+        return '<option value="' + product.id + '">' + LI_A.escape(product.name) + ' · ' + LI_A.price(product.price) + '</option>';
+      }).join('');
+      var LI_statusOptions = LI_STATUSES.map(function (status) {
+        return '<option value="' + status + '">' + status + '</option>';
+      }).join('');
+      var LI_html = [
+        '<h3>新增订单</h3>',
+        '<form id="LI_order_form" autocomplete="off">',
+        '<div class="LI_admin_form_grid">',
+        '  <div class="LI_admin_form_row"><label>用户 *</label><select name="user_id" required>' + LI_userOptions + '</select></div>',
+        '  <div class="LI_admin_form_row"><label>商品 *</label><select name="product_id" required>' + LI_productOptions + '</select></div>',
+        '  <div class="LI_admin_form_row"><label>数量 *</label><input name="quantity" type="number" min="1" value="1" required /></div>',
+        '  <div class="LI_admin_form_row"><label>订单状态</label><select name="status">' + LI_statusOptions + '</select></div>',
+        '</div>',
+        '<div class="LI_admin_form_grid">',
+        '  <div class="LI_admin_form_row"><label>收货人 *</label><input name="receiver" required /></div>',
+        '  <div class="LI_admin_form_row"><label>手机号 *</label><input name="phone" maxlength="11" required /></div>',
+        '</div>',
+        '<div class="LI_admin_form_row"><label>收货地址 *</label><textarea name="address" required></textarea></div>',
+        '<div class="LI_admin_modal_foot">',
+        '  <button type="button" class="LI_admin_btn LI_admin_btn_ghost" id="LI_order_cancel">取消</button>',
+        '  <button type="submit" class="LI_admin_btn LI_admin_btn_primary" id="LI_order_submit">创建订单</button>',
+        '</div>',
+        '</form>'
+      ].join('');
+      LI_A.openModal(LI_html);
+      document.getElementById('LI_order_cancel').onclick = LI_A.closeModal;
+      document.getElementById('LI_order_form').onsubmit = function (e) {
+        e.preventDefault();
+        LI_submitCreate();
+      };
+    }).catch(function (LI_err) {
+      console.error('[LI_admin_orders] 订单表单数据加载失败：', LI_err);
+      LI_A.toast(LI_err.message);
+    });
+  }
+
+  function LI_submitCreate() {
+    var LI_form = document.getElementById('LI_order_form');
+    var LI_data = {
+      user_id: Number(LI_form.elements.user_id.value),
+      product_id: Number(LI_form.elements.product_id.value),
+      quantity: Number(LI_form.elements.quantity.value),
+      status: LI_form.elements.status.value,
+      receiver: LI_form.elements.receiver.value.trim(),
+      phone: LI_form.elements.phone.value.trim(),
+      address: LI_form.elements.address.value.trim()
+    };
+    if (!LI_data.receiver || !LI_data.phone || !LI_data.address) {
+      LI_A.toast('请完整填写收货信息');
+      return;
+    }
+    if (!/^1[3-9]\d{9}$/.test(LI_data.phone)) {
+      LI_A.toast('请输入正确的 11 位手机号');
+      return;
+    }
+    if (!Number.isInteger(LI_data.quantity) || LI_data.quantity < 1) {
+      LI_A.toast('订单数量必须为大于 0 的整数');
+      return;
+    }
+    var LI_submit = document.getElementById('LI_order_submit');
+    LI_submit.disabled = true;
+    LI_API.post('/admin/orders', LI_data).then(function () {
+      LI_A.closeModal();
+      LI_A.toast('订单已创建');
+      LI_loadList();
+    }).catch(function (LI_err) {
+      console.error('[LI_admin_orders] 创建失败：', LI_err);
+      LI_A.toast(LI_err.message);
+    }).then(function () {
+      LI_submit.disabled = false;
+    });
+  }
+
   function LI_init() {
     var LI_search = document.getElementById('LI_order_search');
     var LI_status = document.getElementById('LI_order_status_filter');
@@ -100,6 +189,7 @@
       LI_state.page = 1;
       LI_loadList();
     });
+    document.getElementById('LI_order_add').addEventListener('click', LI_openCreate);
 
     var LI_tbody = document.getElementById('LI_order_tbody');
     LI_tbody.addEventListener('change', function (e) {

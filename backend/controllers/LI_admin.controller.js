@@ -116,6 +116,49 @@ const LI_adminListOrders = async (req, res) => {
   LI_ok(res, LI_pageResult(LI_result.list, LI_result.total, LI_page, LI_pageSize));
 };
 
+const LI_adminCreateOrder = async (req, res) => {
+  const LI_body = req.body || {};
+  const LI_userId = Number(LI_body.user_id);
+  const LI_productId = Number(LI_body.product_id);
+  if (!LI_userId || !LI_productId || !LI_body.receiver || !LI_body.phone || !LI_body.address) {
+    return LI_fail(res, '请完整填写用户、商品与收货信息');
+  }
+  const LI_user = await LI_userModel.LI_findById(LI_userId);
+  if (!LI_user) {
+    return LI_fail(res, '用户不存在', 404, 404);
+  }
+  const LI_product = await LI_productModel.LI_getProductById(LI_productId);
+  if (!LI_product || LI_product.status !== 1) {
+    return LI_fail(res, '商品不存在或已下架', 404, 404);
+  }
+  const LI_quantity = LI_body.quantity === undefined || LI_body.quantity === '' ? 1 : Number(LI_body.quantity);
+  if (!Number.isInteger(LI_quantity) || LI_quantity < 1) {
+    return LI_fail(res, '订单数量必须为大于 0 的整数');
+  }
+  if (LI_quantity > LI_product.stock) {
+    return LI_fail(res, '库存不足，请调整订单数量');
+  }
+  const LI_status = String(LI_body.status || '待付款');
+  const LI_allowed = ['待付款', '已付款', '已发货', '已完成', '已取消'];
+  if (!LI_allowed.includes(LI_status)) {
+    return LI_fail(res, '订单状态不合法');
+  }
+  const LI_orderNo = 'LI' + Date.now() + String(LI_userId).padStart(2, '0');
+  const LI_amount = Number(LI_product.price) * LI_quantity;
+  const LI_id = await LI_orderModel.LI_create({
+    order_no: LI_orderNo,
+    user_id: LI_userId,
+    product_id: LI_productId,
+    quantity: LI_quantity,
+    amount: LI_amount,
+    status: LI_status,
+    receiver: String(LI_body.receiver).trim(),
+    phone: String(LI_body.phone).trim(),
+    address: String(LI_body.address).trim()
+  });
+  LI_ok(res, { id: LI_id, order_no: LI_orderNo, amount: LI_amount }, '订单已创建');
+};
+
 const LI_adminUpdateOrder = async (req, res) => {
   const LI_status = String((req.body && req.body.status) || '');
   const LI_allowed = ['待付款', '已付款', '已发货', '已完成', '已取消'];
@@ -177,7 +220,8 @@ const LI_adminSaveUser = async (req, res) => {
     password: await bcrypt.hash(String(LI_body.password), 10),
     nickname: LI_body.nickname,
     phone: LI_body.phone || null,
-    email: LI_body.email || null
+    email: LI_body.email || null,
+    role: LI_body.role === 'admin' ? 'admin' : 'user'
   });
   LI_ok(res, { id: LI_id }, '用户已创建');
 };
@@ -221,6 +265,7 @@ module.exports = {
   LI_adminSaveProduct,
   LI_adminDeleteProduct,
   LI_adminListOrders,
+  LI_adminCreateOrder,
   LI_adminUpdateOrder,
   LI_adminDeleteOrder,
   LI_adminListUsers,

@@ -1,4 +1,4 @@
-/* 姓名：李佳明 | 学号：24001010216 | 时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash */
+/* 姓名：李佳明 | 学号：24001010216 | 时间：2026-12-03 | 大模型：豆包 */
 
 :root {
   --LI_blue: #0066cc;
@@ -701,6 +701,40 @@ img {
   gap: 10px;
   padding-top: 18px;
   line-height: 1.7;
+}
+
+.LI_footer_more {
+  padding: 16px 0 4px;
+  line-height: 1.7;
+}
+
+.LI_footer_more a {
+  color: var(--LI_blue);
+  text-decoration: underline;
+}
+
+.LI_footer_legal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  padding-top: 14px;
+  line-height: 1.7;
+}
+
+.LI_footer_legal_links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.LI_footer_legal_links a {
+  padding-right: 10px;
+  border-right: 1px solid var(--LI_border);
+}
+
+.LI_footer_legal_links a:last-child {
+  border-right: 0;
 }
 
 /* ------------------------------ 动画 ------------------------------ */

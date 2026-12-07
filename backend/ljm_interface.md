@@ -328,3 +328,152 @@
   }
   ```
 - 修改时间：2026-11-30 15:20:00
+
+---
+
+## 2026-12-07 13:55:00 新增 AI 支持与后台订单创建接口
+
+### AI 支持助手
+
+- 接口路径：`/api/ai/support`
+- HTTP 方法：`POST`
+- 请求参数：
+
+  | 参数 | 类型 | 必填 | 说明 |
+  | --- | --- | --- | --- |
+  | message | String | 是 | 用户问题，1–500 字 |
+  | history | Array | 否 | 最近对话，元素仅支持 `{ "role": "user/assistant", "content": "..." }` |
+
+- 请求示例：
+
+  ```json
+  {
+    "message": "帮我选择一款适合视频剪辑的 MacBook",
+    "history": []
+  }
+  ```
+
+- 成功响应示例：
+
+  ```json
+  {
+    "code": 0,
+    "msg": "AI 回答成功",
+    "data": {
+      "answer": "建议优先考虑 MacBook Pro 14 英寸，它更适合视频剪辑等专业创作场景。",
+      "model": "deepseek-ai/DeepSeek-V4-Flash"
+    }
+  }
+  ```
+
+- 未配置响应示例：HTTP 503，`{ "code": 503, "msg": "AI 助手尚未配置 LLM_API_KEY，请先完成服务端配置", "data": null }`
+- 实现说明：服务端读取 `LLM_API_KEY`、`LLM_BASE_URL`、`LLM_MODEL`，调用 OpenAI 兼容 `/chat/completions`；密钥不进入前端，系统提示词注入从 MySQL 实时查询的上架商品。
+- 修改时间：2026-12-07 13:55:00
+
+### 后台创建订单
+
+- 接口路径：`/api/admin/orders`
+- HTTP 方法：`POST`
+- 鉴权：必须携带管理员 Bearer Token。
+- 请求参数（JSON 示例）：
+
+  ```json
+  {
+    "user_id": 2,
+    "product_id": 1,
+    "quantity": 1,
+    "status": "待付款",
+    "receiver": "陈曦",
+    "phone": "13800000002",
+    "address": "辽宁省大连市甘井子区软件园路 8 号"
+  }
+  ```
+
+- 响应示例：
+
+  ```json
+  {
+    "code": 0,
+    "msg": "订单已创建",
+    "data": {
+      "id": 12,
+      "order_no": "LI178600000000002",
+      "amount": 9999
+    }
+  }
+  ```
+
+- 校验规则：用户必须存在；商品必须上架且库存充足；数量为大于 0 的整数；金额由服务端按商品实时价格计算。
+- 修改时间：2026-12-07 13:55:00
+
+---
+
+## 2026-12-07 14:05:00 补齐接口请求与响应示例
+
+> 下列写接口均使用 `Content-Type: application/json`；后台接口还需请求头 `Authorization: Bearer <管理员token>`。所有失败响应同样遵循 `{ "code": 非0, "msg": "失败原因", "data": null }`。
+
+### 前台接口补充示例
+
+| 接口与方法 | 请求示例 | 成功响应示例 |
+| --- | --- | --- |
+| `/api/orders` GET | `GET /api/orders`，携带用户 Token | `{ "code": 0, "msg": "操作成功", "data": [{ "id": 1, "order_no": "LI20261101001", "quantity": 1, "amount": "9999.00", "status": "已完成", "product_name": "iPhone 18 Pro" }] }` |
+| `/api/favorites` POST | `{ "product_id": 1 }` | `{ "code": 0, "msg": "已加入收藏", "data": null }` |
+| `/api/favorites/:productId` DELETE | `DELETE /api/favorites/1` | `{ "code": 0, "msg": "已取消收藏", "data": null }` |
+| `/api/news` GET | `GET /api/news?keyword=iPhone&page=1&pageSize=8` | `{ "code": 0, "msg": "操作成功", "data": { "list": [{ "id": 1, "title": "Apple 发布 iPhone 18 Pro", "views": 12861 }], "total": 1, "page": 1, "pageSize": 8, "totalPages": 1 } }` |
+
+### 后台商品接口补充示例
+
+| 接口与方法 | 请求示例 | 成功响应示例 |
+| --- | --- | --- |
+| `/api/admin/products/:id` GET | `GET /api/admin/products/1` | `{ "code": 0, "msg": "操作成功", "data": { "id": 1, "name": "iPhone 18 Pro", "category_id": 1, "price": "9999.00", "stock": 120 } }` |
+| `/api/admin/products` POST | `{ "name": "iPhone 18", "category_id": 1, "price": 6999, "stock": 100, "status": 1 }` | `{ "code": 0, "msg": "产品已创建", "data": { "id": 15 } }` |
+| `/api/admin/products/:id` PUT | `PUT /api/admin/products/15`，Body 同新增 | `{ "code": 0, "msg": "产品已更新", "data": null }` |
+| `/api/admin/products/:id` DELETE | `DELETE /api/admin/products/15` | `{ "code": 0, "msg": "产品已删除", "data": null }` |
+
+### 后台订单接口补充示例
+
+| 接口与方法 | 请求示例 | 成功响应示例 |
+| --- | --- | --- |
+| `/api/admin/orders` GET | `GET /api/admin/orders?keyword=LI&status=已付款&page=1&pageSize=10` | `{ "code": 0, "msg": "操作成功", "data": { "list": [{ "id": 1, "order_no": "LI20261101001", "status": "已付款", "amount": "9999.00" }], "total": 1, "page": 1, "pageSize": 10, "totalPages": 1 } }` |
+| `/api/admin/orders/:id` PUT | `PUT /api/admin/orders/1`，`{ "status": "已发货" }` | `{ "code": 0, "msg": "订单状态已更新", "data": null }` |
+| `/api/admin/orders/:id` DELETE | `DELETE /api/admin/orders/1` | `{ "code": 0, "msg": "订单已删除", "data": null }` |
+
+### 后台用户接口补充示例
+
+| 接口与方法 | 请求示例 | 成功响应示例 |
+| --- | --- | --- |
+| `/api/admin/users` GET | `GET /api/admin/users?keyword=ljm_&page=1&pageSize=10` | `{ "code": 0, "msg": "操作成功", "data": { "list": [{ "id": 2, "username": "ljm_chenxi", "nickname": "陈曦", "role": "user" }], "total": 1, "page": 1, "pageSize": 10, "totalPages": 1 } }` |
+| `/api/admin/users` POST | `{ "username": "ljm_test02", "password": "123456", "nickname": "测试用户", "phone": "13800001112", "email": "test2@apple-demo.cn", "role": "user" }` | `{ "code": 0, "msg": "用户已创建", "data": { "id": 10 } }` |
+| `/api/admin/users/:id` PUT | `PUT /api/admin/users/10`，`{ "nickname": "测试用户甲", "phone": "13800001112", "email": "test2@apple-demo.cn", "role": "user" }` | `{ "code": 0, "msg": "用户已更新", "data": null }` |
+| `/api/admin/users/:id` DELETE | `DELETE /api/admin/users/10` | `{ "code": 0, "msg": "用户已删除", "data": null }` |
+
+### 后台评论接口补充示例
+
+| 接口与方法 | 请求示例 | 成功响应示例 |
+| --- | --- | --- |
+| `/api/admin/comments` GET | `GET /api/admin/comments?keyword=体验&page=1&pageSize=10` | `{ "code": 0, "msg": "操作成功", "data": { "list": [{ "id": 1, "content": "体验很好", "rating": 5, "product_name": "iPhone 18 Pro" }], "total": 1, "page": 1, "pageSize": 10, "totalPages": 1 } }` |
+| `/api/admin/comments/:id` DELETE | `DELETE /api/admin/comments/1` | `{ "code": 0, "msg": "评论已删除", "data": null }` |
+
+- 修改时间：2026-12-07 14:05:00
+
+## 后台新增订单数量校验修正
+
+- 接口路径：`/api/admin/orders`
+- HTTP 方法：POST
+- 请求头：`Authorization: Bearer <管理员Token>`、`Content-Type: application/json`
+- 请求参数示例：`{ "user_id": 2, "product_id": 1, "quantity": 0, "receiver": "测试用户", "phone": "13800000000", "address": "测试地址" }`
+- 失败响应示例（HTTP 200）：`{ "code": 1, "msg": "订单数量必须为大于 0 的整数", "data": null }`
+- 成功请求示例：`{ "user_id": 2, "product_id": 1, "quantity": 1, "status": "待付款", "receiver": "测试用户", "phone": "13800000000", "address": "测试地址" }`
+- 成功响应示例：`{ "code": 0, "msg": "订单已创建", "data": { "id": 16, "order_no": "LI178600000000002", "amount": 9999 } }`
+- 修改说明：`quantity` 省略时才默认取 1；显式传入 0、负数、小数或非数字均拒绝创建，超过库存同样拒绝。
+- 修改时间：2026-12-07 14:00:00
+
+## AI 支持回答长度与超时优化
+
+- 接口路径：`/api/ai/support`
+- HTTP 方法：POST
+- 请求参数示例：`{ "message": "帮我对比 iPhone 和 iPhone Pro 的选购建议", "history": [] }`
+- 成功响应示例：`{ "code": 0, "msg": "AI 回答成功", "data": { "answer": "iPhone 17 适合日常均衡使用；iPhone 18 Pro 适合专业影像与更高性能需求。", "model": "deepseek-ai/DeepSeek-V4-Flash" } }`
+- 超时失败示例（HTTP 502）：`{ "code": 502, "msg": "AI 响应超时，请稍后重试", "data": null }`
+- 修改说明：系统提示词要求 300 字以内、最多 3 个简短对比要点；`max_tokens` 调整为 500，上游超时由 25 秒调整为 60 秒，降低长回答被提前中断的概率。
+- 修改时间：2026-12-07 14:08:06

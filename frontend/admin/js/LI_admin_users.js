@@ -72,9 +72,7 @@
     u = u || {};
     var LI_isEdit = !!u.id;
 
-    var LI_roleField = LI_isEdit
-      ? '<div class="LI_admin_form_row"><label>角色</label><select name="role"><option value="user"' + (u.role !== 'admin' ? ' selected' : '') + '>普通用户</option><option value="admin"' + (u.role === 'admin' ? ' selected' : '') + '>管理员</option></select></div>'
-      : '';
+    var LI_roleField = '<div class="LI_admin_form_row"><label>角色</label><select name="role"><option value="user"' + (u.role !== 'admin' ? ' selected' : '') + '>普通用户</option><option value="admin"' + (u.role === 'admin' ? ' selected' : '') + '>管理员</option></select></div>';
 
     var LI_accountFields = LI_isEdit ? '' :
       '<div class="LI_admin_form_grid">' +
@@ -111,7 +109,7 @@
 
   function LI_collectForm(isEdit) {
     var LI_f = document.getElementById('LI_user_form');
-    var LI_keys = isEdit ? ['nickname', 'phone', 'email', 'role'] : ['username', 'password', 'nickname', 'phone', 'email'];
+    var LI_keys = isEdit ? ['nickname', 'phone', 'email', 'role'] : ['username', 'password', 'nickname', 'phone', 'email', 'role'];
     var LI_obj = {};
     LI_keys.forEach(function (k) {
       var LI_el = LI_f.elements[k];

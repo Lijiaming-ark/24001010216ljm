@@ -19,6 +19,7 @@ LI_router.put('/products/:id', LI_adminAuth, LI_adminController.LI_adminSaveProd
 LI_router.delete('/products/:id', LI_adminAuth, LI_adminController.LI_adminDeleteProduct);
 
 LI_router.get('/orders', LI_adminAuth, LI_adminController.LI_adminListOrders);
+LI_router.post('/orders', LI_adminAuth, LI_adminController.LI_adminCreateOrder);
 LI_router.put('/orders/:id', LI_adminAuth, LI_adminController.LI_adminUpdateOrder);
 LI_router.delete('/orders/:id', LI_adminAuth, LI_adminController.LI_adminDeleteOrder);
 

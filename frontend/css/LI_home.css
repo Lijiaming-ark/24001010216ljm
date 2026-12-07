@@ -1,251 +1,195 @@
-/* 姓名：李佳明 | 学号：24001010216 | 时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash */
+/* 姓名：李佳明 | 学号：24001010216 | 时间：2026-12-03 | 大模型：豆包 */
 
-.LI_kicker {
-  font-size: 13px;
-  letter-spacing: 1px;
-  color: var(--LI_sub);
-  margin-bottom: 8px;
-}
-
-.LI_kicker_dark {
-  color: #a1a1a6;
-}
-
-.LI_home_hero {
-  text-align: center;
-  padding: 54px 0 20px;
+/* -------------------- 首页：对齐 apple.com.cn 当前版式 -------------------- */
+.LI_home_main {
+  background: #fff;
   overflow: hidden;
 }
 
-.LI_home_hero_media {
-  margin: 26px auto 0;
-  max-width: 1120px;
-  padding: 0 4vw;
+/* 顶部节日礼遇横幅 */
+.LI_ribbon {
+  position: relative;
+  padding: 46px 20px 0;
+  text-align: center;
+  background: linear-gradient(180deg, #f3eeff 0%, #f7f3ff 55%, #fbfbfd 100%);
 }
 
-.LI_home_hero_media img {
-  width: 100%;
-  border-radius: 18px;
-}
-
-@keyframes LI_hero_float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-12px); }
-}
-
-.LI_home_promo {
-  margin-top: 20px;
-  background: #000;
-  color: #f5f5f7;
-  padding: 60px 0;
-}
-
-.LI_home_promo .LI_container {
-  display: grid;
-  grid-template-columns: 1fr 1.15fr;
-  align-items: center;
-  gap: 40px;
-}
-
-.LI_home_promo_title {
-  font-size: clamp(34px, 4.6vw, 54px);
+.LI_ribbon_title {
+  font-size: clamp(32px, 4.4vw, 46px);
   font-weight: 700;
   letter-spacing: -0.015em;
+  line-height: 1.06;
 }
 
-.LI_home_promo_sub {
+.LI_ribbon_sub {
   margin-top: 10px;
-  font-size: 17px;
-  color: #a1a1a6;
+  font-size: clamp(16px, 1.8vw, 21px);
+  color: var(--LI_text);
 }
 
-.LI_home_promo .LI_links {
-  justify-content: flex-start;
+.LI_ribbon .LI_links {
+  margin-top: 14px;
+}
+
+.LI_ribbon_collage {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  margin-top: 24px;
+}
+
+.LI_ribbon_collage img {
+  width: 100%;
+  max-width: 1600px;
+  height: auto;
+  display: block;
+}
+
+/* 全幅主推位 */
+.LI_stage {
+  padding: 56px 20px 0;
+  text-align: center;
+  background: #fbfbfd;
+}
+
+.LI_stage + .LI_stage {
+  margin-top: 12px;
+}
+
+.LI_stage_light {
+  background: #fbfbfd;
+}
+
+.LI_stage_title {
+  font-size: clamp(36px, 5.6vw, 56px);
+  font-weight: 700;
+  letter-spacing: -0.012em;
+  line-height: 1.05;
+}
+
+.LI_stage_sub {
+  margin-top: 8px;
+  font-size: clamp(17px, 2.2vw, 26px);
+  font-weight: 400;
+  letter-spacing: -0.005em;
+}
+
+.LI_stage .LI_links {
+  margin-top: 16px;
+}
+
+.LI_stage_media {
+  display: block;
+  margin-top: 22px;
+}
+
+.LI_stage_media img {
+  width: 100%;
+  max-width: 1480px;
+  margin: 0 auto;
+  object-fit: contain;
+}
+
+/* 双列磁贴 */
+.LI_grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  padding: 12px;
+  max-width: 1480px;
+  margin: 0 auto;
+}
+
+.LI_card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  min-height: 580px;
+  padding: 44px 30px 0;
+  background: #f5f5f7;
+  overflow: hidden;
+}
+
+.LI_card_dark {
+  background: #000;
+  color: #f5f5f7;
+}
+
+.LI_card_title {
+  font-size: clamp(28px, 3.2vw, 40px);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+}
+
+.LI_card_sub {
+  margin-top: 8px;
+  font-size: clamp(15px, 1.6vw, 19px);
+  line-height: 1.4;
+  max-width: 480px;
+}
+
+.LI_card .LI_links {
+  margin-top: 12px;
+  gap: 22px;
 }
 
 .LI_link_light {
   color: #2997ff;
 }
 
-.LI_home_promo_img {
+.LI_card_img {
   width: 100%;
-  border-radius: 16px;
-}
-
-/* 热门产品轮播 */
-.LI_carousel_ctrl {
-  display: flex;
-  gap: 8px;
-}
-
-.LI_carousel_btn {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  border: 1px solid var(--LI_border);
-  background: #fff;
-  color: var(--LI_text);
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  transition: all 0.2s ease;
-}
-
-.LI_carousel_btn:hover {
-  border-color: var(--LI_text);
-}
-
-.LI_carousel_btn:disabled {
-  opacity: 0.35;
-  cursor: not-allowed;
-}
-
-.LI_carousel {
-  overflow: hidden;
-  border-radius: var(--LI_radius);
-}
-
-.LI_carousel_track {
-  display: flex;
-  gap: 18px;
-  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: transform;
-}
-
-.LI_carousel_track > .LI_product_card {
-  flex: 0 0 calc((100% - 36px) / 3);
-  background: #fff;
-}
-
-.LI_carousel_dots {
-  display: flex;
-  justify-content: center;
-  gap: 8px;
-  margin-top: 18px;
-}
-
-.LI_carousel_dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  border: 0;
-  background: #c7c7cc;
-  cursor: pointer;
-  transition: background 0.2s ease, width 0.2s ease;
-}
-
-.LI_carousel_dot.LI_is_active {
-  width: 20px;
-  border-radius: 999px;
-  background: var(--LI_text);
-}
-
-/* 新闻 */
-.LI_news_grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
-}
-
-.LI_news_card {
-  display: flex;
-  flex-direction: column;
-  background: #fff;
-  border-radius: var(--LI_radius);
-  overflow: hidden;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.LI_news_card:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--LI_shadow);
-}
-
-.LI_news_card_img {
-  width: 100%;
-  height: 170px;
+  flex: 1 1 auto;
+  margin-top: 22px;
   object-fit: cover;
-  background: var(--LI_bg_alt);
+  object-position: center bottom;
+  min-height: 240px;
 }
 
-.LI_news_card_body {
-  padding: 18px 20px 22px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+.LI_card_img_contain {
+  object-fit: contain;
+  object-position: center bottom;
 }
 
-.LI_news_tag {
-  font-size: 11.5px;
-  color: var(--LI_sub);
-  letter-spacing: 1px;
+/* 整图铺满型磁贴：图片作为背景，文案叠在其上 */
+.LI_card_full {
+  padding-top: 40px;
 }
 
-.LI_news_card_title {
-  font-size: 17px;
-  font-weight: 600;
-  line-height: 1.4;
+.LI_card_bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  z-index: 0;
 }
 
-.LI_news_card_summary {
-  font-size: 13px;
-  color: var(--LI_sub);
+.LI_card_full > .LI_card_title,
+.LI_card_full > .LI_card_sub,
+.LI_card_full > .LI_links {
+  position: relative;
+  z-index: 1;
+}
+
+/* 脚注 */
+.LI_home_note {
+  max-width: 980px;
+  margin: 26px auto 40px;
+  padding: 0 24px;
+  font-size: 12px;
   line-height: 1.6;
-}
-
-/* 服务卡片 */
-.LI_service_grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
-}
-
-.LI_service_card {
-  background: #fff;
-  border-radius: 16px;
-  padding: 24px 22px;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.LI_service_card:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--LI_shadow);
-}
-
-.LI_service_icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 10px;
-  background: rgba(0, 113, 227, 0.1);
-  color: var(--LI_blue_btn);
-  margin-bottom: 14px;
-}
-
-.LI_service_icon .LI_icon {
-  width: 20px;
-  height: 20px;
-}
-
-.LI_service_card h3 {
-  font-size: 16px;
-  margin-bottom: 6px;
-}
-
-.LI_service_card p {
-  font-size: 12.5px;
   color: var(--LI_sub);
-  line-height: 1.6;
 }
 
-/* 页面导航 */
+/* -------------------- 页面导航（网站地图页复用） -------------------- */
 .LI_sitemap {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
   gap: 10px;
   margin-top: 6px;
 }
@@ -285,190 +229,26 @@
 }
 
 @media (max-width: 900px) {
-  .LI_home_promo .LI_container {
+  .LI_grid {
     grid-template-columns: 1fr;
   }
 
-  .LI_news_grid,
-  .LI_service_grid {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .LI_carousel_track > .LI_product_card {
-    flex: 0 0 calc((100% - 18px) / 2);
-  }
-}
-
-@media (max-width: 620px) {
-  .LI_news_grid,
-  .LI_service_grid {
-    grid-template-columns: 1fr;
-  }
-
-  .LI_carousel_track > .LI_product_card {
-    flex: 0 0 100%;
-  }
-}
-
-/* -------------------- Apple 标准首页：全幅 Hero + 促销磁贴 -------------------- */
-.LI_home_hero_media {
-  max-width: 100%;
-  padding: 0;
-  margin: 20px 0 0;
-}
-
-.LI_home_hero_media img {
-  border-radius: 0;
-  display: block;
-}
-
-.LI_promos {
-  padding: 12px;
-}
-
-.LI_promo_grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-  max-width: 1480px;
-  margin: 0 auto;
-}
-
-.LI_promo_grid .LI_tile {
-  min-height: 580px;
-  border-radius: 0;
-  padding: 46px 34px 0;
-  justify-content: flex-start;
-  text-align: center;
-}
-
-.LI_promo_grid .LI_tile:hover {
-  transform: none;
-  box-shadow: none;
-}
-
-.LI_promo_grid .LI_tile_title {
-  font-size: 42px;
-  line-height: 1.05;
-  letter-spacing: -0.01em;
-}
-
-.LI_promo_grid .LI_tile_sub {
-  font-size: 19px;
-  margin-top: 10px;
-  max-width: 520px;
-}
-
-.LI_promo_grid .LI_tile_img {
-  position: absolute;
-  left: 50%;
-  bottom: 0;
-  transform: translateX(-50%);
-  margin: 0;
-  width: auto;
-  max-width: 92%;
-  max-height: 62%;
-  object-fit: contain;
-}
-
-.LI_promo_grid .LI_tile .LI_links {
-  margin-top: 14px;
-}
-
-@media (max-width: 900px) {
-  .LI_promo_grid {
-    grid-template-columns: 1fr;
-  }
-
-  .LI_promo_grid .LI_tile {
+  .LI_card {
     min-height: 500px;
   }
 }
 
 @media (max-width: 620px) {
-  .LI_promo_grid .LI_tile {
+  .LI_ribbon_collage {
+    height: 140px;
+  }
+
+  .LI_ribbon_cell {
+    width: 30%;
+  }
+
+  .LI_card {
     min-height: 440px;
-    padding-top: 34px;
-  }
-
-  .LI_promo_grid .LI_tile_title {
-    font-size: 32px;
-  }
-
-  .LI_promo_grid .LI_tile_sub {
-    font-size: 16px;
-  }
-}
-
-/* -------------------- 单屏特稿 Hero（对齐官网当前首页版式） -------------------- */
-.LI_editorial {
-  position: relative;
-  min-height: calc(100vh - var(--LI_nav_h));
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  color: #fff;
-  background: #1d2530;
-}
-
-.LI_editorial_media {
-  position: absolute;
-  inset: 0;
-}
-
-.LI_editorial_media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.LI_editorial::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.48));
-}
-
-.LI_editorial_content {
-  position: relative;
-  z-index: 2;
-  text-align: center;
-  padding: 40px 24px;
-  max-width: 900px;
-}
-
-.LI_editorial_title {
-  font-size: clamp(56px, 12vw, 128px);
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: -0.02em;
-  text-shadow: 0 2px 30px rgba(0, 0, 0, 0.25);
-}
-
-.LI_editorial_years {
-  margin-top: 12px;
-  font-size: clamp(16px, 2vw, 21px);
-  letter-spacing: 0.16em;
-  color: rgba(255, 255, 255, 0.82);
-}
-
-.LI_editorial_quote {
-  margin: 28px auto 0;
-  max-width: 640px;
-  font-size: clamp(18px, 2.2vw, 26px);
-  font-style: italic;
-  line-height: 1.55;
-  color: rgba(255, 255, 255, 0.94);
-}
-
-.LI_editorial .LI_links {
-  margin-top: 28px;
-  justify-content: center;
-}
-
-@media (max-width: 620px) {
-  .LI_editorial {
-    min-height: 78vh;
+    padding: 34px 20px 0;
   }
 }

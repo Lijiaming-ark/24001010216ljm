@@ -64,8 +64,89 @@
     });
   }
 
+  var LI_aiHistory = [];
+  var LI_aiBusy = false;
+
+  function LI_appendAiMessage(role, text, extraClass) {
+    var LI_item = document.createElement('div');
+    LI_item.className = 'LI_ai_message LI_is_' + role + (extraClass ? ' ' + extraClass : '');
+    var LI_bubble = document.createElement('div');
+    LI_bubble.className = 'LI_ai_bubble';
+    LI_bubble.textContent = text;
+    LI_item.appendChild(LI_bubble);
+    var LI_messages = document.getElementById('LI_ai_messages');
+    LI_messages.appendChild(LI_item);
+    LI_messages.scrollTop = LI_messages.scrollHeight;
+    return LI_item;
+  }
+
+  function LI_setAiBusy(busy) {
+    LI_aiBusy = busy;
+    var LI_send = document.getElementById('LI_ai_send');
+    LI_send.disabled = busy;
+    LI_send.textContent = busy ? '思考中' : '发送';
+    document.querySelectorAll('[data-ai-question]').forEach(function (button) {
+      button.disabled = busy;
+    });
+  }
+
+  function LI_askAi(question) {
+    var LI_question = String(question || '').trim();
+    if (!LI_question) {
+      document.getElementById('LI_ai_input').focus();
+      return;
+    }
+    if (LI_aiBusy) return;
+
+    var LI_input = document.getElementById('LI_ai_input');
+    var LI_history = LI_aiHistory.slice(-6);
+    LI_appendAiMessage('user', LI_question);
+    LI_aiHistory.push({ role: 'user', content: LI_question });
+    LI_input.value = '';
+    LI_setAiBusy(true);
+    var LI_loading = LI_appendAiMessage('assistant', '正在结合本站商品数据思考…', 'LI_ai_typing');
+
+    window.LI_API.post('/ai/support', {
+      message: LI_question,
+      history: LI_history
+    }).then(function (data) {
+      LI_loading.remove();
+      LI_appendAiMessage('assistant', data.answer);
+      LI_aiHistory.push({ role: 'assistant', content: data.answer });
+      console.log('[LI_support] AI 模型：', data.model);
+    }).catch(function (LI_err) {
+      LI_loading.remove();
+      console.error('[LI_support] AI 回答失败：', LI_err);
+      LI_appendAiMessage('assistant', LI_err.message, 'LI_is_error');
+    }).then(function () {
+      LI_setAiBusy(false);
+      LI_input.focus();
+    });
+  }
+
+  function LI_bindAi() {
+    var LI_form = document.getElementById('LI_ai_form');
+    var LI_input = document.getElementById('LI_ai_input');
+    LI_form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      LI_askAi(LI_input.value);
+    });
+    LI_input.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        LI_askAi(LI_input.value);
+      }
+    });
+    document.querySelectorAll('[data-ai-question]').forEach(function (button) {
+      button.addEventListener('click', function () {
+        LI_askAi(button.dataset.aiQuestion);
+      });
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     LI_renderFaq(LI_FAQS);
     LI_bindEvents();
+    LI_bindAi();
   });
 })();
